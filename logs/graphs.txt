@@ -1,0 +1,66 @@
+[   2.1 s] Seven-point table: [(12, 0), (13, 5), (12, 3), (13, 6), (13, 5)] 9 partner choices
+H cases and M24/M25: [('H30', 2), ('H31', 18), ('H41', 6), ('H42', 9), ('H52', 6), ('H63', 1), ('M24', 6), ('M25', 9)] M22/M23: 9
+[   3.1 s] three-cross {"calls":20982,"terminals":16815,"disjoint":1,"triangles":869044,"report":{"5":{"cases":1,"worst":12},"6":{"cases":1041,"worst":16},"7":{"cases":6122,"worst":20},"8":{"cases":6700,"worst":22},"9":{"cases":2646,"worst":21},"10":{"cases":304,"worst":21}}}
+[   3.2 s] order15 {"intersecting":{"logs":5353,"sols":534,"fano":6,"six":528}}
+[   3.5 s] projection-triples size 1 representatives 1
+size 2 representatives 3
+size 3 representatives 12
+size 4 representatives 60
+size 5 representatives 348
+size 6 representatives 2506
+[{"p":11,"K":[7,11,13,22,26,28],"rows":["0,3/0,3/0,3/0,3/3,4/3,5/4,5/4,5/4,5","0,3/0,3/0,3/0,3/3,4/3,5/4,7/4,7/4,7","0,3/0,3/0,3/0,3/3,5/3,5/4,4/4,5/4,5"]}]
+[   6.6 s] Six colours regular=10617568 exceptional=1 triangle=1337724 tight=575757 assignments=22227
+288248 87774
+[  27.5 s] All sixteen pair profiles agree with the formula generator.
+[  43.3 s] Forests 2 5 1 0
+2 6 1 0
+2 7 1 0
+2 8 1 0
+2 9 1 0
+2 10 1 0
+3 4 3 2
+3 5 3 2
+3 6 4 3
+3 7 4 3
+3 8 5 4
+3 9 5 4
+4 3 5 49
+4 4 8 82
+4 5 11 132
+4 6 16 197
+4 7 20 265
+4 8 26 348
+5 3 6 475
+5 4 13 2856
+5 5 21 5313
+5 6 37 10453
+5 7 55 16625
+6 3 7 265
+6 4 17 74154
+6 5 35 362739
+6 6 70 840021
+7 4 18 301166
+7 5 42 13549324
+8 4 19 49914
+checks 15214396
+[  58.5 s] Cores 2 2 0 0 0 0 0 0 0 0 0 0
+3 4 0 0 0 9 12 15 18 21 24
+4 11 0 0 121 265 467 727 1045 1421
+5 34 0 0 480 4973 14209 29314 52692
+6 156 0 0 96 46149 418241 1362509
+7 1044 0 0 0 60767 5655696
+8 12346 0 0 0 3033
+checks 7652304
+[  58.7 s] Projection 5 34 2 2 0 0
+[  58.7 s] Projection 6 156 3 3 0 0
+[  58.7 s] Projection 7 1044 491 33 57 0
+[  59.0 s] weights verified for 12346 graphs, 105 factors, 2835 deletion unions
+[  59.1 s] Projection 8 12346 7430 95 282 0
+[  60.0 s] Projection 9 274668 180495 30566 0 39383
+[  70.0 s] Projection 10 12005168 7010106 0 0 7010044
+[ 101.4 s] graph counts by edge verified via Burnside
+graphs, basic survivors, two phases, weights: 12005168 5671573 5412683 258890
+packing on 11, size 17, verified
+packing on 10, size 12, verified
+[ 101.4 s] Truncated count table rejected.
+[ 101.4 s] PASS graphs

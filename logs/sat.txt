@@ -1,0 +1,26 @@
+[   0.0 s] CaDiCaL 2.1.2 group all
+[   1.1 s] Both replayers accepted the unit test and rejected six mutations each.
+[   1.5 s] 1 3756 3868691f0a610fca355a1d5d6e04e25c6f62c782e9bbe4d9832a8d4b980063c7 RUP verified, original 15964, derived 26021, propagations 456547
+[   1.7 s] 2 3756 b7bf5d4d147944275471161fc6b90132124afb9df2f5ca6864387b9e0e5c70f4 RUP verified, original 15970, derived 7773, propagations 194753
+[   1.8 s] 3 3756 3f1cdc7881e5d0de5894aae817a4116bfc9ea0a0a479bee9ffed9aa754676a81 RUP verified, original 15976, derived 5672, propagations 49999
+[   1.9 s] 4 3756 eaa93d99dcf6038fddf4a31f2046b8635399e88e1418aac3de64b80d462c10e1 RUP verified, original 15991, derived 4980, propagations 22174
+[   6.2 s] 5 3756 684d542fafb9c323462be2f0339d301ece8148ea4d0e6cc73954240d95d676f3 RUP verified, original 15959, derived 153008, propagations 5728332
+[   6.9 s] 6 3868 6325af44ce3a79a47f743727dc68e2f1ecfa0a3cf3de1567e4b46bc05a8e7603 RUP verified, original 16801, derived 41237, propagations 790810
+[   8.4 s] H63 15374 1397e662c58737794ba5585dd7de5ff1fb9f629b9f783a35691019715b0fa696 RUP verified, original 155901, derived 225256, propagations 1376745
+[  10.4 s] H52 15254 f09d821fab89dcb2676f2ba99b25d0cf72c8cb1acd184fc21d48589d01a76a94 RUP verified, original 155421, derived 250494, propagations 1672072
+[  15.4 s] H42 15134 9ff88e2c18070e6baab248e05a1eef0c1e601403ccb7805836b03d29de19563b RUP verified, original 154701, derived 581969, propagations 4744111
+[  20.4 s] H41 15134 ea7797711b94a83f304bca1c283f119aa415cd4891d07e4528c3e67e201011a0 RUP verified, original 154701, derived 570400, propagations 4625112
+[  40.1 s] H31 15134 c4f84e951b2f9671b318eb6512ad4567e409fbf7c169fbdd3878e1078ef75c8e RUP verified, original 154821, derived 1255243, propagations 15967269
+[  56.2 s] H30 15134 7a35782106ffcd949c378cb794c9c254826884fdc79a846eaf8b11c9c68d24b2 RUP verified, original 154821, derived 1157245, propagations 12974744
+[  68.0 s] M40 15296 522abc59e8a50ebf4ba2c75e49a3b7fb3e2aeccaf42189dbb16b932709b8abd7 RUP verified, original 169573, derived 978134, propagations 10185348
+[  71.9 s] M33 15296 15a7e60ee94b6fb748f96e994792689fc78d111512cd99e47b900e5180aff41e RUP verified, original 169576, derived 458679, propagations 3458109
+[  78.5 s] M32 15296 3ca5dff02fdc5a7a105272ceb5b51d811a3b3a8404dbdf48905c42e7917af01a RUP verified, original 186376, derived 620530, propagations 5668856
+[  94.8 s] M31 15296 a6bffc43f66ad3ed1d622e45d4849fdca151b5942e2f186789bc6d9f2146ee5f RUP verified, original 194776, derived 1072675, propagations 12760566
+[ 114.6 s] M25 15296 51f5aab351ed03fc57f886d771fc9c9e59a40341828067403a137bcfd7323c1d RUP verified, original 173812, derived 1020074, propagations 17572935
+[ 126.3 s] M24 15296 0cfee8c6db6b6753d9e6f18beb85d69be55c5f870090f4ec28b4253ee254678d RUP verified, original 173812, derived 863782, propagations 10819404
+[ 154.9 s] M23 15296 593c77985d1a93d38f941d90daec953f24ac58b66d2ebbb6fe55d6505700d816 RUP verified, original 169572, derived 1032702, propagations 21070676
+[ 176.7 s] M22 15296 bcf2a45431d4c8f1f445dfc9f9128d08eb39617281eca8aa95f98a796f73caf5 RUP verified, original 169572, derived 888153, propagations 17799242
+[ 191.8 s] M21 15296 87dc6aaf1830293b6473b5d33b56609ced8203132914926b025e09754b9463ea RUP verified, original 232571, derived 834624, propagations 11724109
+[ 195.1 s] M10 15296 ed7c6924603a561a1ba5025d45635942aedf027eee729409a46a0e3db565d280 RUP verified, original 170110, derived 279221, propagations 2788943
+[ 195.1 s] 22 refutations replayed twice.
+[ 195.1 s] PASS sat

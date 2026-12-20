@@ -1,0 +1,2229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Covering tetrahedra without three vertex-disjoint members},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.10}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-disjoint-tetrahedra}{\texttt{github.com/Javilop/erdos-719-disjoint-tetrahedra}}}
+\newcommand{\hd}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Three vertex-disjoint tetrahedra}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 20 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\del}{\mathbin{\backslash}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\key}[1]{\texttt{#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+{\fontsize{23}{28}\selectfont\bfseries\color{ink}
+Covering tetrahedra without three\\vertex-disjoint members\par}
+\medskip
+{\large Javi Lopez}\hfill 20 December 2026\par
+\medskip
+
+\hd{Abstract}
+In a triple system let $m$ be the maximum number of tetrahedra one can
+choose without repeating a triple. We prove that $3m$ triples suffice
+to meet all tetrahedra if there are no three vertex-disjoint tetrahedra.
+The assumption can be imposed separately in each component under
+sharing a triple, or within the bags of a tree with at most three
+shared triples across each cut. There is no bound on $m$ or on the
+number of vertices in a component. This gives a partial result on the Erdős--Sauer
+decomposition problem.
+
+We first rule out sparse links in a minimal counterexample. In
+particular, on eleven points one can delete a maximum packing of
+triples and cover the remaining triples with at most twice as many
+pairs. We then show that every five active points contain a face,
+and use disjoint triples outside two tetrahedra to bound the number
+of active points by fourteen. At order fourteen we choose a tetrahedron
+whose four faces each have at least three extensions. This leads to a
+finite calculation with independently checkable refutations.
+
+\hd{Reproducibility}
+The article, source code, finite checks, certificate verifiers and
+instructions for reproducing the computation are at\par\nobreak
+\repo.
+
+\section{Two kinds of disjointness}\label{intro}
+All families are finite and simple. We use juxtaposition for sets of
+distinct points. In a family of $k$-sets a \emph{face} has $k-1$ points.
+The shadow consists of the faces of the members, also called rows.
+Two distinct rows touch if they share a face. A packing is a subfamily
+with no two rows touching. A cover is a set of faces meeting every row
+by containment. We write $\nu$ for the maximum packing size and $\tau$
+for the minimum cover size. By contrast, $\nu_1$ is the maximum number
+of rows with disjoint point sets and $\tau_1$ the minimum size of a
+point transversal, a set of points meeting every row.
+
+A tetrahedron in a triple system $\HH$ is a four-set all four of whose
+triples belong to $\HH$. Write $\F$ for the family of all tetrahedra.
+A component is a connected component of the graph on $\F$ joining
+rows that touch.
+
+\begin{theorem}\label{main}
+If $\nu_1(\mathcal C)\le 2$ for every component $\mathcal C$ of $\F$,
+then $\tau(\F)\le 3\nu(\F)$.
+\end{theorem}
+
+The factor is best possible. On five points take all triples.
+Any two of the five tetrahedra share a triple, each triple occurs twice,
+and three triples suffice, for example the complements of three pairs
+covering the five points. The general covering inequality for arbitrary
+families of four-sets is a case of a conjecture of Aharoni and
+Zerbib~\cite{az}. Our proof uses the hypothesis that all tetrahedra
+are included.
+
+\begin{corollary}\label{decomp}
+Under the hypotheses of Theorem~\ref{main}, the triples of $\HH$ on
+$n$ points can be partitioned into at most $\ex_3(n,K_4^{(3)})$ parts,
+each either a single triple or the four triples of a tetrahedron.
+\end{corollary}
+\begin{proof}
+Deleting a minimum cover leaves a tetrahedron-free system. A maximum
+packing, completed with single triples, therefore uses
+\[
+  |\HH|-3\nu(\F)\ \le\ |\HH|-\tau(\F)\
+  \le\ \ex_3(n,K_4^{(3)})
+\]
+parts. This is the asserted case of
+\href{https://www.erdosproblems.com/719}{Erdős problem 719}.
+\end{proof}
+
+\subsection{Comparison with point transversals}
+The hypotheses in~\cite{five} allow five points meeting all tetrahedra
+or four points meeting all but a packing. Neither restriction follows
+from the hypothesis of Theorem~\ref{main}. To see this even above the Turán
+number, start with an extremal tetrahedron-free system on sufficiently
+many points. By Ramsey's theorem it has an independent set $A$ of eight
+points. Insert all $\binom{8}{3}$ triples of $A$. Every tetrahedron now
+uses at least three points of $A$. No three are vertex-disjoint. Each
+triple of $A$ extends to a tetrahedron with a point outside $A$, since
+inserting just that triple would already create a tetrahedron. All
+tetrahedra are in one component. The complete system on $A$ alone
+requires five points to meet its tetrahedra. After deleting five such
+points, the remaining triple of $A$ still has an exterior extension.
+After deleting any four points, at least four points of $A$ remain.
+If exactly four remain, a face of their tetrahedron has an exterior
+extension as well. If more remain, five of them already supply two
+tetrahedra sharing a triple.
+
+For unbounded packing number in one component, start with all triples
+on nine points including $a,b,c$. For each of arbitrarily many new,
+mutually disjoint pairs $x_i,y_i$, add the faces of $abcx_i$ and
+$abx_i y_i$. These are exactly the additional tetrahedra, as seen
+first at $y_i$ and then at $x_i$. They all contain $a,b$, so including
+one leaves at most seven old points for any disjoint old tetrahedra.
+The rows $abx_i y_i$ form a packing. The component is connected through
+$abx_i$ and $abc$. Even the residue criterion in~\cite[Corollary~2]{five}
+does not apply. Deleting the faces $abx_i$ leaves the complete core,
+where every point link requires six points to meet its triples.
+
+Conversely three disjoint tetrahedra may lie in one component while
+three points meet all tetrahedra. For example take all triples on
+twelve points meeting a fixed set of three points, together with the
+three parts of a partition of the remaining nine points into triples.
+Each of these triples extends using any of the three fixed points.
+The rows with at least two fixed points connect all these extensions
+by shared faces.
+
+\section{Reductions and link graphs}\label{prelim}
+
+Call a family of four-sets \emph{full} if every four-set with all
+four triples in its shadow is in the family. Such families are exactly
+the families of all tetrahedra of a triple system. Each component of a
+full family is full. Indeed a row assembled from triples of a component
+lies in the original family and touches the component or belongs to it.
+As covers and packings add over components, it suffices to prove the
+inequality for every full family $\F$ with $\nu_1(\F)\le 2$. Deleting
+all rows using any of a given set of triples preserves both hypotheses.
+We call the triples we delete \emph{paid}.
+
+\hd{Minimality}
+Suppose this last covering assertion fails, and fix such a family with
+the fewest rows. Use only its active points, those in at least one row.
+Write $V$ for the active set and $n$ for their number, which need not be the order of the original
+triple system. A pair or a triple is active if it occurs in a row.
+The following reduction is impossible. Select a nonempty packing $M$
+and pay at most $3|M|$ triples to cover both $M$ and all rows touching
+a member of $M$. Indeed every packing left after the deletion extends
+by $M$, so the smaller family would give the desired cover.
+We call a family admitting no such reduction irreducible.
+
+\hd{Point links}
+In any triple family a \emph{weak reduction} selects a nonempty packing
+$P$ and at most $2|P|$ pairs covering all triples outside $P$ that touch
+a member of $P$. The point link $T_x=\{t:x\notin t,\ xt\in\F\}$
+has no weak reduction. Otherwise select $xt$ for $t\in P$, pay all
+members of $P$ and also pay the selected pairs extended by $x$. Contacts
+through $x$ and those on the opposite faces are both covered.
+
+Consequently, for $T=T_x$ and $p=\nu(T)$,
+\begin{equation}\label{pre:link}
+ \tau_1(T)\ge 6,\qquad
+ \tau(T)\ge \tau(T\del P)\ge 2p+1\ge 23
+ \quad\text{for every maximum packing }P\text{ of }T.
+\end{equation}
+The first bound uses~\cite[Theorem~1]{five}. Every unselected triple
+touches a maximum packing. The case $p\le9$ is excluded
+by~\cite[Theorem~1]{nine}, which covers the entire family at cost at
+most $2p$. For $p=10$ we use~\cite[Theorem~1]{ten}, which covers the
+remainder for some maximum packing. These earlier computer-assisted
+inputs have separate certificates in the cited repositories.
+
+Also $\tau_1(\F)\ge6$. Otherwise a point outside the putative transversal
+has a link covered by that transversal. Such a point exists already
+by~\eqref{pre:link}. In particular every row has a disjoint row, and
+two disjoint rows together hit the entire family. Thus
+\begin{equation}\label{pre:transversal}
+     6\le \tau_1(\F)\le 8 .
+\end{equation}
+
+\hd{Pair links}
+For each active pair $ab$ the graph $G_{ab}$ has edges $uv$ with
+$abuv\in\F$. We retain only the vertices in its edges as its support.
+A nonempty graph is called \emph{irreducible} if it
+has no nonempty matching $J$ such that at most $|J|$ vertices cover
+every edge outside $J$ incident to an endpoint of $J$. Every $G_{ab}$
+is irreducible. Otherwise select $abuv$ for $uv\in J$, pay $auv,buv$
+for these edges and $abz$ for each vertex $z$ of the indicated cover.
+This is the forbidden reduction. In particular every active triple
+has at least two tips, where a tip of $t$ is a point $w$ with $tw\in\F$,
+by the following facts also used in~\cite{five}.
+
+\begin{lemma}\label{pre:hall}
+In an active graph link every nonempty independent set has strictly
+more neighbours than members. If an independent set has one fewer
+member than its complement, every point of the complement sees at
+least two of its members. The graph has minimum degree at least two
+and order at least five. In orders five and six the minimum degrees
+are at least three and four, respectively.
+\end{lemma}
+\begin{proof}
+A smallest independent set violating strict expansion has a matching
+onto its neighbourhood by Hall's theorem. Paying the neighbourhood
+gives a reduction. In the second assertion, no point can see zero
+members. If a point sees just one, match it there and match the other
+members into the rest of the complement by strict expansion.
+Pay that rest.
+
+The minimum degree follows by taking a singleton. In orders three
+and four the graph would be complete, and a reduction takes one edge
+paying the third point, or a perfect matching paying the ends of one
+of its edges. In orders five and six no three points are independent.
+Thus the non-neighbours of any point $x$, excluding $x$ itself, form a
+clique. In order five, if $x$ has two neighbours, pay both, match $x$
+to one and match its two non-neighbours to each other. In order six,
+if $x$ has three neighbours, match two adjacent ones to each other
+and the third to $x$, and match the non-neighbours together, paying
+the three neighbours. If $x$ has two neighbours, match one to a
+non-neighbour $z$ if possible, the other to $x$, and the remaining
+non-neighbours together. Pay both neighbours and $z$. If no such $z$
+is available, there is a triangular component, itself reducible.
+\end{proof}
+
+\begin{lemma}\label{pre:trees}
+Deleting $k\ge1$ points from an irreducible graph leaves at most
+$k-1$ tree components, counting new isolated vertices.
+\end{lemma}
+\begin{proof}
+In each tree
+with a perfect matching take this matching. One point for each remaining
+edge of the tree costs one less than the size of the matching. In each
+other tree take an independent set larger than half the tree, possible
+by K\H{o}nig's theorem. Match the union of these independent sets to
+neighbours in the original graph by strict Hall. Cover the complements
+of the sets in their trees by taking all their points, saving at least
+one point per tree. Including the $k$ deleted points covers every
+remaining edge touching the matching, even at matched points among the
+deleted ones. If there are at least $k$ trees this gives a reduction.
+The same reasoning allows deleted points outside the support.
+\end{proof}
+\section{Deleting a maximum packing on eleven points}\label{eleven}
+
+\begin{theorem}\label{eleven:main}
+Let $\mathcal T$ be a family of triples on at most eleven points and put
+$p=\nu(\mathcal T)$. Some packing $P$ of size $p$ satisfies
+\[
+                 \tau(\mathcal T\del P)\le 2p .
+\]
+\end{theorem}
+
+We use two bounds for triple systems on arbitrarily many points. Packing
+number at most nine gives a cover of the entire system by at most twice
+the packing number \cite[Theorem~1]{nine}. Packing number at most ten
+gives the conclusion of Theorem~\ref{eleven:main}
+\cite[Theorem~1]{ten}. The argument below uses the bound for nine
+both before and after the deletion of a maximum packing.
+
+Suppose that every maximum packing leaves cover number at least $2p+1$.
+In any division of the points into two parts, the pairs within the parts
+cover all triples. On ten points a balanced division costs twenty pairs,
+and on eleven it costs twenty-five. Thus we have eleven points and
+$p\in\{11,12\}$.
+
+Every packing of size $h=1$ or $2$ extends to a maximum packing. Indeed,
+if it does not, removing its triples and all triples touching them
+leaves packing number at most $p-h-1$. When this is at most nine we
+can cover the original system at cost
+\[
+                 3h+2(p-h-1)\le 2p
+\]
+by taking all pairs of the chosen triples and applying the bound for
+nine to the remainder. For $p=12$, $h=1$, the remainder has packing
+number at most ten, hence cover number at most twenty-one. To see the
+latter bound, if the remainder is nonempty take all three pairs of any
+of its triples and apply the bound for nine outside its contacts.
+The total is again at most $2p$.
+
+\subsection{The case of twelve triples in a maximum packing}
+
+Write $\lambda(e)$ for the number of triples containing the pair $e$.
+Every pair has $\lambda(e)\ge 6$. Otherwise, if $\lambda(e)>0$, put
+one triple containing $e$ into a maximum packing $P$. Place the two
+points of $e$ and all the remaining completions of $e$ in the part
+of size six. There are at most four such completions. If $\lambda(e)=0$,
+only the two points of $e$ need be placed and $P$ can be arbitrary.
+In either case $e$ can be omitted from the twenty-five pairs covering
+$\mathcal T\del P$, a contradiction.
+
+Put $m=|\mathcal T|$. Counting pairs gives $m\ge 110$. For the reverse
+estimate, on the point set $0,\ldots,9,a$ consider the packing
+\[
+\begin{gathered}
+ 012\quad034\quad056\quad078\quad09a\quad135\quad146\quad179\quad18a\\
+ 237\quad248\quad25a\quad269\quad368\quad457\quad589\quad67a .
+\end{gathered}
+\]
+A uniform permutation of the points gives on average $17m/165$ triples
+in $\mathcal T$. This is at most twelve, so $m\le116$.
+
+Take a point $x$ lying in at most $3m/11$ triples. Its link graph $G$
+on the other ten points has minimum degree at least six. Alternating
+edges of a Hamilton cycle, which exists by Dirac's theorem, give two
+edge-disjoint perfect matchings. All the summands in
+$\sum_e(\lambda(e)-6)=3(m-110)$ are nonnegative. One of the two
+matchings $M$ therefore satisfies
+\[
+           \sum_{e\in M}(\lambda(e)-1)
+           \le 25+\tfrac32(m-110).
+\]
+Discard the triples through $x$ and those containing a pair of $M$.
+The remaining family $\mathcal R$ satisfies
+\[
+   |\mathcal R|\ge \frac{8m}{11}-25-\tfrac32(m-110)
+       \ge\frac{554}{11}>\frac{80\cdot7}{12}.
+\]
+Relabel so that $M$ consists of $01,23,45,67,89$. The eighty triples
+avoiding these pairs form a single orbit under the permutations preserving
+$M$, since each uses one point from each of three distinct pairs.
+A packing using only such triples is given by
+\[
+ 024\quad035\quad068\quad079\quad126\quad137\quad
+ 149\quad158\quad257\quad346\quad478\quad569 .
+\]
+A uniform image under this group contains on average
+$12|\mathcal R|/80>7$ triples of $\mathcal R$. Some image supplies eight.
+Adding the five triples through $x$ corresponding to $M$ contradicts
+$p=12$.
+
+\subsection{Local restrictions when the packing number is eleven}
+
+Call a point \emph{full} if it forms a pair of positive multiplicity
+with every other point. At most two pairs have multiplicity zero.
+Indeed the ends of any three missing pairs fit in the part of size
+six, saving three pairs and giving a cover of size twenty-two. Thus at
+least seven points are full.
+
+Fix a full point $x$ and write $G$ for its link graph on the other ten
+points. Write $G-J$ for deletion of the edges of a matching $J$,
+retaining all vertices. A \emph{cut obstruction} in a graph is a set
+of three vertices whose union of neighbourhoods outside the set has
+size at most two. We record three restrictions.
+
+\begin{lemma}\label{eleven:restrictions}
+The graph $G$ has the following properties.
+\begin{enumerate}
+\item Every vertex has degree at least two. The union of the
+neighbourhoods of two vertices, excluding the vertices themselves,
+has size at least two if they are adjacent and at least three otherwise.
+\item For every matching $J$ of size at most two, $G-J$ has no cut
+obstruction. If $G$ contains two nonadjacent vertices of degree two,
+all eleven points are full.
+\item Let $J$ be a maximal matching of size $h\ge3$ with
+$\tau_1(G-J)\le h+2$. Then $G-J$ has no cut obstruction and
+contains no matching $K$ of size $j\ge2$ with
+$\tau_1((G-J)-K)\le j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, no matching of $h\ge1$ edges in $G$ can have all other edges
+incident to its ends covered by at most $h$ vertices. Such a matching
+would give $h$ triples through $x$. Its edges and the pairs joining
+$x$ to the cover vertices pay for those triples and all their contacts.
+The rest has packing number at most $11-h$. If this is at most nine,
+the total cost is at most $2h+2(11-h)=22$. If the rest has packing
+number ten, then $h=1$. The bound for ten gives a maximum packing of
+the rest whose deletion leaves cost at most twenty. Adding the first
+triple gives a maximum packing of $\mathcal T$ whose deletion leaves
+cost at most twenty-two.
+
+There are no isolates since $x$ is full. A vertex of degree one or an
+adjacent pair with at most one external neighbour would give the
+forbidden matching of size one. Two nonadjacent vertices with at most
+two neighbours between them must have the same two neighbours. Match
+the vertices to these neighbours and pay for both neighbours. This
+gives the forbidden matching of size two, proving (1).
+
+For (2), extend the triples through $x$ corresponding to $J$ to a
+maximum packing $P$. If $Y$ were a cut obstruction in $G-J$, the part
+of size six could contain $x$, the three points in $Y$ and all their
+external neighbours in $G-J$. We could omit the three pairs $xy$,
+$y\in Y$, since every remaining triple through such a pair has its
+other two points together in that part. This gives cost twenty-two.
+
+If $u,v$ are nonadjacent of degree two, match each to a distinct
+neighbour and again extend to $P$. The points $x,u,v$ and the remaining
+neighbours of $u,v$ use at most five places in the part of size six.
+If a pair were missing, we could arrange that both its ends are on the
+same side. If one end has been placed, add the other if necessary.
+If neither has been placed, fill the six places avoiding both.
+We could now omit $xu,xv$ and the missing pair, a contradiction.
+
+For (3), the triples corresponding to $J$ must extend to a maximum
+packing. Otherwise we could pay for their contacts with the $h$
+edges and at most $h+2$ pairs through $x$. The rest has packing number
+at most $11-h-1\le9$, giving total cost at most
+$h+(h+2)+2(11-h-1)=22$. Fix such an extension $P$. By maximality of
+$J$ the link of $x$ in $\mathcal T\del P$ is exactly $G-J$. The
+same cut argument excludes a cut obstruction there. If $K$ existed,
+its $j$ triples in $\mathcal T\del P$ and their contacts there could
+be covered at cost at most $2j$. The remainder has packing number at
+most $11-j\le9$, again giving cost at most twenty-two.
+\end{proof}
+
+\subsection{Combining three link graphs}
+
+For an edge $yz$ of a graph $G$ on ten vertices, let $D$ be its induced
+graph on the eight vertices other than $y,z$. Consider the following
+properties of $D$. All deletions refer to edges of the complete graph
+on these eight vertices, so an edge to be deleted need not belong to $D$.
+\begin{description}
+\item[$A$] The graph $D$ has a perfect matching.
+\item[$B$] After deletion of any one perfect matching of $K_8$,
+the graph $D$ still has a perfect matching.
+\item[$C$] After deletion of any two edge-disjoint perfect matchings
+of $K_8$, the graph $D$ still has a matching of size three.
+\end{description}
+Since $B$ implies $A$, the following cases define a weight for every edge.
+\[
+ w_G(yz)=
+ \begin{cases}
+  4 & \text{if $C$ fails},\\
+  1 & \text{if $C$ holds and $A$ fails},\\
+  0 & \text{if $C,A$ hold and $B$ fails},\\
+ -2 & \text{if $C,B$ hold}.
+ \end{cases}
+\]
+
+\begin{lemma}\label{eleven:finite}
+Let $G$ be a graph on ten vertices satisfying the degree and
+neighbourhood bounds in Lemma~\ref{eleven:restrictions}(1), the
+cut condition for matchings of size at most two in (2), and (3).
+If $G$ has two nonadjacent vertices of degree two put $b=10$.
+Otherwise put $b=6$. For every subset $U$ of at least $b$ vertices,
+\[
+                     \sum_{yz\in E(G[U])} w_G(yz)<0 .
+\]
+\end{lemma}
+
+We give the finite verification below. To finish the proof of
+Theorem~\ref{eleven:main}, apply the lemma at each full point $x$ with
+$U$ the set of other full points. We have $|U|\ge6$, and the exceptional
+case has $|U|=10$ by Lemma~\ref{eleven:restrictions}(2). Summing over
+$x$, each triple on full points contributes its three weights and no
+other triple contributes. Some such triple $xyz$ therefore has negative
+total weight.
+
+For this triple all three graphs $D$ are on the same eight points.
+Each satisfies $C$, since $4-2-2=0$. At least two satisfy $A$, since
+$1+1-2=0$, and at least one satisfies $B$. Reserve a graph with $B$
+for the second choice. In a different graph with $A$ take a perfect
+matching. In the reserved graph take a perfect matching avoiding its
+edges. In the remaining graph take a matching of size three avoiding
+both sets of edges. Lift each matching through its own point of
+$xyz$. Within a matching the ends are disjoint, and across matchings
+no edge is repeated. Hence these triples and $xyz$ form a packing of
+size $4+4+3+1=12$. This contradicts $p=11$ and proves the theorem.
+
+\subsection{Finite verification of Lemma~\ref{eleven:finite}}
+
+\begin{proof}
+All tests are invariant under relabelling. We enumerate the graphs
+on ten vertices up to isomorphism with \texttt{geng} from nauty 2.9.3
+and run \texttt{checks/eleven.cpp} on the resulting graph6 stream.
+The following describes the tests in the checker.
+
+\hd{Basic tests}
+The degree and neighbourhood tests use adjacency masks and also
+determine $b$. For the cut test, fix a triple $Y$ and suppose it has
+$t$ neighbours outside itself. A neighbour can disappear when deleting
+a matching only if it has exactly one edge to $Y$. At most one such
+neighbour can disappear per vertex of $Y$. Conversely, choosing one
+such edge at each vertex where possible gives disjoint edges. Thus the
+largest possible decrease under a deletion of size at most two is the
+smaller of two and the number of vertices of $Y$ having such an edge.
+We reject the graph if for some $Y$ subtracting that decrease from $t$ leaves at most two.
+
+\hd{Two successive matchings}
+To detect a violation of (3), take the first undecided vertex and
+either pair it to an available neighbour or leave it unmatched. The
+unmatched vertices must be independent, which is exactly the condition
+for maximality at the end. For each resulting $J$ satisfying both
+bounds in (3), test the cut with no further deletions and search all
+matchings $K$ in $G-J$, now allowing arbitrary unmatched vertices.
+A bound $\tau_1\le c$ is tested by searching for an independent set
+of size $10-c$. In all these tests only edges of the chosen matchings
+are deleted.
+
+\hd{Weights}
+We generate the $105$ perfect matchings of $K_8$ by pairing the first
+unused vertex in all possible ways. This gives the tests for $A,B$
+directly. For $C$ we may test for three surviving edges in one of
+these matchings, since every matching of size three extends to a
+perfect matching of $K_8$. A witness after the first deletion works
+for every second deletion avoiding the witness.
+
+The shortcut in \texttt{third} uses the Tutte--Berge formula. If the
+two deletions leave matching number at most two, removing some $r$
+vertices then leaves at least $r+4$ odd components. Thus $r\le2$.
+For $r=0,1,2$ respectively there must be at least $2,4,6$ isolated
+vertices, since each nontrivial odd component needs at least three
+vertices. Each isolate had degree at most two outside the removed
+vertices even before the two matchings were deleted. We use this
+necessary condition only to skip impossible failures of $C$.
+
+For a separate check, \texttt{checks/eleven\_weights.cpp} evaluates
+the definitions on all $12\,346$ unlabelled graphs on eight vertices.
+The unions of two edge-disjoint perfect matchings of $K_8$ are exactly
+the eight-cycles and the pairs of disjoint four-cycles, by alternating
+the two matchings around each cycle. This gives $2\,835$ distinct
+deletion sets. Testing them directly, without the shortcut, gives
+the same weight in every case.
+
+\hd{Totals}
+For each subset $U$, remove its least vertex and add the weights of
+its edges to the other vertices of $U$ to the sum already computed for
+the smaller subset. A graph passes the weight test if all required
+sums are strictly negative. Up to $29$ edges the program tries the
+two-matching rejection before the weight test. From $30$ edges it tries
+the weight test first. It stops at the first successful test on each
+graph. The totals are
+\[
+\begin{array}{lr}
+\text{Graphs read} &12\,005\,168\\
+\text{Surviving the basic tests} &5\,671\,573\\
+\text{Rejected by the two-matching test} &5\,412\,683\\
+\text{Discharged by the weight test} &258\,890 .
+\end{array}
+\]
+The last two counts add to the second. The script
+\texttt{checks/eleven\_counts.py} checks the input counts separately
+for every edge count by Burnside's lemma. For each permutation type
+it forms the product of $1+z^{|O|}$ over its orbits $O$ on unordered
+pairs and averages over permutations. The coefficient of $z^d$ counts
+the unlabelled graphs with $d$ edges. The same program also checks
+the two explicit packings used above.
+\end{proof}
+\section{Three disjoint representatives}\label{cross}
+
+\begin{theorem}\label{cross:main}
+Let $T_1,T_2,T_3$ be nonempty families of triples, each admitting no
+weak reduction. There exist pairwise vertex-disjoint triples
+$X_i\in T_i$, one from each family.
+\end{theorem}
+
+Each $T_i$ has $\tau_1(T_i)\ge6$ by~\cite[Theorem~1]{five}. For a maximum
+packing $P$ of size $p$ in $T_i$, all other triples touch $P$, so
+$\tau(T_i)\ge\tau(T_i\del P)\ge2p+1$. Thus $p\ge11$ by~\cite[Theorem~1]{ten}
+and $\tau(T_i)\ge23$. We also use the graph facts of
+Section~\ref{prelim} at any active point $y$ of $T_i$. Indeed, a
+reduction by a matching $J$ in its link graph would give a weak reduction
+in $T_i$. Select the triples $ye$ for $e\in J$, pay the pairs of $J$
+and pay the pairs formed by $y$ and the covering vertices. In particular
+every active pair of $T_i$ occurs in at least two triples.
+
+\subsection{A cut for minimum point transversals}
+
+\begin{lemma}\label{cross:cut}
+Let $U$ be an inclusion-minimal triple family with $\tau_1(U)=3$,
+on its support $V$. Suppose $U$ does not consist of three disjoint
+triples. Let $D$ be the graph of all pairs contained in three-point
+transversals of $U$. For any three-set $H\subseteq V$, add all pairs
+of $H$ to $D$ to obtain $D^+$. There is a set $Z\subseteq V$ with
+\[
+ 3+3|Z|+e(D^+[Z])+e(D^+[V\del Z])\le22 ,
+\]
+where $e$ counts graph edges.
+\end{lemma}
+
+\begin{proof}
+We give the finite verification in \texttt{checks/three-cross.js}.
+Start with a single triple on the first three labels. In a partial
+family $S$, pick a pair $q$ of current points meeting every triple
+of $S$ if one exists. A completion to $U$ must add some triple avoiding
+$q$. Try every subset of at most three old points outside $q$ and
+complete it to a triple with fresh consecutive labels. This covers
+all extensions up to naming the new points. The code chooses a pair
+$q$ minimizing the number of triples it meets in exactly one point.
+
+Keep a branch only if, for every $t\in S$, there is a set of at most two present points
+outside $t$ meeting all the other triples of $S$. In $U$ such a witness
+exists by minimality, since any transversal of $U\del\{t\}$ of size
+at most two must avoid $t$. Restricting it to the current support
+preserves the test. When there is no pair $q$, the only possible
+minimal completion is $S$ itself. Indeed a witness for any $t$,
+together with one point of $t$, gives a three-point transversal.
+The code checks the support size at every recursive entry, failing
+if it exceeds thirteen. Thus adding three more points in the next
+step uses at most sixteen bits and the size check never prunes a branch.
+
+For each terminal family other than three disjoint triples, form $D$
+by testing all triples as point transversals. List the sets $Z$ for
+which the displayed cost with $D$ in place of $D^+$ is at most
+twenty-two. For each $H$, try this list in increasing order of that
+base cost, adding the internal edges of $H$ missing from $D$ on
+the two sides. Once the base cost reaches the current best, the
+remaining cuts cannot improve it.
+
+There are $20\,982$ calls and $16\,815$ terminal families counted with
+repetition, one of them the excluded family. The calculation tests
+$869\,044$ choices of $H$. The last row gives the worst minimum cost
+over the families tested at each order and all choices of $H$.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+ |V| &5&6&7&8&9&10\\
+ \text{Families tested}&1&1\,041&6\,122&6\,700&2\,646&304\\
+ \text{Worst minimum}&12&16&20&22&21&21\\
+\bottomrule
+\end{array}
+\]
+\end{proof}
+
+\subsection{Neighbouring triples and exceptional pairs}
+
+\begin{proof}[Proof of Theorem~\ref{cross:main}]
+Assume there are no disjoint representatives. Fix $X\in T_1$.
+For $j=2,3$ let $R_j$ consist of the triples in $T_j$ disjoint from $X$.
+Then $\tau_1(R_j)\ge3$ since adding $X$ to a point transversal of $R_j$
+hits $T_j$. Every member of either residual family meets every member
+of the other, so $\tau_1(R_2)=\tau_1(R_3)=3$. Choose inclusion-minimal
+$U_j\subseteq R_j$ with $\tau_1(U_j)=3$.
+
+All four families $R_2,R_3,U_2,U_3$ have the same support $V$.
+Indeed each triple of $R_2$ is a minimum point transversal of $U_3$
+and hence lies in its support. The reverse inclusion follows by
+interchanging the two indices and using $U_j\subseteq R_j$.
+
+For $i\in X$ define
+\[
+ W_i=\{v\notin X:(X\del\{i\})\cup\{v\}\in T_1\}.
+\]
+Each $W_i$ is nonempty by pair multiplicity. For distinct $i,j\in X$
+we have $|W_i\cup W_j|\ge2$. Otherwise in the link graph at the
+third point of $X$ select the edge $ij$ and pay the sole point of
+$W_i\cup W_j$.
+
+Whenever $iab\in T_2$ with $i\in X$ and $a,b\notin X$, for each
+$v\in W_i\del\{a,b\}$ the triple $abv$ meets all members of $R_3$.
+Indeed any member avoiding $abv$, together with $iab$ and the
+replacement of $i$ by $v$ in $X$, would give disjoint representatives.
+In particular $abv$ is a minimum point transversal of $U_3$ and lies in $V$.
+
+The support of $T_2$ is contained in $X\cup V$. Otherwise at an active
+point $y$ outside this union the link graph has a vertex cover in $X$.
+Since every independent set has size strictly less than half the order
+and the order is at least five, it is exactly five. The two vertices
+$a,b$ outside $X$ in this graph are adjacent to all of $X$ by the
+minimum degree bound of three. Applying the preceding observation to
+$iya$ and $iyb$ forces $W_i\subseteq\{y,a\}\cap\{y,b\}=\{y\}$ for
+every $i\in X$, since $y\notin V$. This is impossible.
+
+Let $D$ be the pair graph of the three-point transversals of $U_3$
+as in Lemma~\ref{cross:cut}. Call a pair $ab$ in $V$ exceptional if
+it occurs in $T_2$ but is missing from $D$. It occurs in no triple
+of $R_2$. Hence there are distinct $i,j\in X$ with $iab,jab\in T_2$.
+The observation gives $W_i\cup W_j\subseteq\{a,b\}$, and equality
+follows from the lower bound on the union.
+
+All exceptional pairs lie in a single three-set $H\subseteq V$.
+This holds immediately for at most one pair. Two distinct exceptional
+pairs arise from different pairs of indices in $X$. Their index pairs
+intersect, so the exceptional pairs intersect as well. Their union has
+size three and equals $\bigcup_{i\in X}W_i$, which contains every other
+exceptional pair.
+
+Split $X\cup V$ into $X\cup Z$ and $V\del Z$. The active pairs of $T_2$
+within the parts cover $T_2$. There are at most three pairs within $X$
+and $3|Z|$ from $X$ to $Z$, and all the pairs within $V$ belong to $D^+$.
+Lemma~\ref{cross:cut} would give $\tau(T_2)\le22$ unless $U_3$ consists of
+three disjoint triples. The same applies to $U_2$. They are therefore
+two partitions of $V$ into three triples, each block of either meeting
+each block of the other in exactly one point.
+
+Now $D$ is the complete tripartite graph on the blocks of $U_3$.
+If there is at most one exceptional pair, take $Z$ to be any block
+and count the actual exceptional pairs. The cost is at most
+$3+9+9+1=22$, impossible. Thus at least two exceptional pairs occur.
+They intersect and each lies inside a block of $U_3$, so their union
+$\bigcup_{i\in X}W_i$ is that block. By symmetry this same union is
+a block of $U_2$, a contradiction.
+\end{proof}
+
+\subsection{Consequences for the four-sets}
+
+\begin{corollary}\label{cross:missing}
+The graph of absent pairs on the active points of $\F$ is triangle-free.
+\end{corollary}
+\begin{proof}
+For three pairwise nonadjacent active points each of their point links
+avoids all three points. Theorem~\ref{cross:main} would give a triple in
+each link, the three triples disjoint. Restoring the respective points
+would produce three vertex-disjoint rows.
+\end{proof}
+
+\begin{lemma}\label{cross:dichotomy}
+Let $A,B$ be disjoint rows, $X=A\cup B$ and $W$ the remaining active
+points. For an active triple $Z\subseteq W$ write
+$P(Z)=\{a\in X:Za\in\F\}$ for its palette of completions. If $Z,T$
+are two such disjoint triples, then either
+\begin{itemize}
+\item the palettes are \emph{separated}, one contained in $A$ and
+the other in $B$, or
+\item the palettes are \emph{mixed}, both equal to the same pair
+$\{a,b\}$ with $a\in A$ and $b\in B$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+There is no row in $W$, so all completions are in $X$ and each palette
+has size at least two. Distinct choices from the two palettes cannot
+both lie in $A$, since the resulting rows and $B$ would be disjoint.
+The same applies to $B$. If both palettes meet one side, both meet it
+in the same singleton. They must then also meet the other side, again
+in the same singleton. Otherwise they are separated.
+\end{proof}
+\section{Five points force a face}\label{independent}
+
+\begin{theorem}\label{independent:main}
+Every set of five active points in the minimal counterexample
+contains an active triple.
+\end{theorem}
+
+We first describe two obstructions in an irreducible graph $G$ on
+a support $U$ of order $m$. In this section $G-t$ denotes deletion
+of points, retaining any newly isolated vertices when counting the
+survivors. A two-point cover is an unordered pair of distinct points
+hitting every edge.
+
+\begin{lemma}\label{independent:small}
+Let $t$ have size at most three.
+\begin{enumerate}
+\item If $G-t$ consists of disjoint edges and isolated vertices, then
+$|t\cap U|=3$, and either $m=5$ with at most one edge left, or
+$m=7$ with two disjoint edges left. If no edge is left, $t$ is the
+complement in $U$ of one of at most two mutually disjoint nonedges.
+\item If at least $(m-1)/2+2$ points of $U$ survive, the two-point
+covers of $G-t$ form a matching and are contained in $U\del t$.
+The same holds when $m=6$ and at least four points survive, or when
+$m=5$ and at least four survive.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $s=|t\cap U|$. If only edges and isolates remain, match all
+isolates into the deleted points using Lemma~\ref{pre:hall}. Add
+the remaining edges. Paying the $s$ deleted points covers every
+edge outside this matching incident with it. Thus the number of
+remaining components is less than $s$. In particular $m-s\le2(s-1)$,
+so $s=3$ and $m\le7$. At order six minimum degree four before
+deletion rules out a matching on the three survivors. The other
+claims in the first part follow from Lemma~\ref{pre:hall}.
+
+In the second part the points left outside a two-point cover form an
+independent set in $G$. Its size is at most $(m-1)/2$, forcing both
+cover points to be survivors and the bound to be tight. Each point
+of the cover then sees at least two of that independent set.
+Replacing just one point of the cover is impossible. In the two
+small orders use minimum degree at least two on the surviving points
+instead. Any cover must use two survivors and each point outside
+it sees both.
+\end{proof}
+
+\begin{lemma}\label{independent:eight}
+The conclusion about two-point covers also holds at order eight
+after deleting any three points.
+\end{lemma}
+\begin{proof}
+It remains to consider five survivors. Each two-point cover must
+use two survivors since four independent points are impossible.
+Suppose $ab,ac$ are covers and $d,e$ the other survivors. Among
+$b,c,d,e$ the only possible edge is $bc$, so it is present.
+Write $W=U\del\{b,c,d,e\}$ and $D=N(d),E=N(e)$, both contained
+in $W$. If $G-\{b,c\}$ has a perfect matching, add $bc$ and pay $W$,
+a reduction. Hence there is no such matching.
+
+We have $|D|,|E|\ge2$ and $|D\cup E|\ge3$. If the union has size
+three then $d,e$ can be matched to any two of these three points.
+Each sees at least one of the chosen points and together they see
+both. Consequently the fourth point $w$ of $W$ has no neighbour in
+$W$, since otherwise a perfect matching exists after deleting $b,c$.
+It sees $b,c$ by minimum degree. One of $b,c$, say $c$, has a neighbour
+$z$ in the union, for otherwise $wbc$ is a reducible component.
+Take $wb,cz$, match $d,e$ to the remaining points of $W$ and pay the
+complement of $\{w,b,d,e\}$.
+
+Thus $D\cup E=W$. Each edge within $W$ must be exactly $D$ or $E$
+as a two-set. Otherwise after choosing it we can match $d,e$ to the
+remaining two points. There is such an edge since $W$ is not
+independent. Call it $D$ and put $L=W\del D$, so $L\subseteq E$.
+
+We can match $b,c$ into $W$ using one point of $D$ and one of $L$.
+Both have a neighbour in $W$. If neither sees $D$, the only possible
+outside neighbour of the triangle $D\cup\{d\}$ is $e$. In that case
+match a point of the triangle to $e$, match the other two to each
+other, and pay the ends of the first edge. An isolated triangle is
+itself reducible. If neither sees $L$, its two points must be adjacent
+by minimum degree, since no edge joins $D$ to $L$. Match those two
+points and pay $e$. This proves the claimed choice.
+
+After matching $b,c$, match $d$ to the free point of $D$ and $e$ to
+the free point of $L$. If $L$ is not an edge, leave unpaid $d$, its
+partner and both points of $L$. Otherwise $E=L$, and we leave unpaid
+$d,e$ and their partners. In either case all edges among the four
+unpaid points are selected. This is a reduction.
+\end{proof}
+
+\subsection{Two disjoint pairs in a putative five-set}
+Suppose $S$ consists of five active points with no active triple.
+In $S$ the graph of active pairs has no independent set of size three
+by the disjoint representatives argument above. It also has no isolated
+point. Indeed, if $x$ were isolated the other four points would form
+a clique. Split them into two pairs. The graphs of the two pairs have
+disjoint representatives, since an edge in one cannot cover the
+other by Lemma~\ref{pre:hall}. Their supports lie outside $S$.
+The four endpoints now meet all triples of $T_x$, as any exception
+would give a third disjoint row. This contradicts~\eqref{pre:link}.
+
+Fix disjoint active pairs in $S$, write $x$ for the fifth point,
+and denote their link graphs by $G,H$, with supports $U,V$ of
+orders $m\ge h$ respectively. Let $R$ be the triples of $T_x$
+disjoint from $S$. We have two constraints.
+
+\begin{enumerate}
+\item $R$ uses at least eight points and each of them occurs at
+least twice. Indeed for any active $xv$ with $v\notin S$, the $c$
+vertices of $G_{xv}$ in $S$ form an independent set. There are more
+than $c$ exterior vertices by strict expansion. The exterior cannot
+be independent. If it contains only one edge, removing one endpoint
+leaves an independent set of at least $c$ with complement of size
+$c+1$. In the required equality case the removed endpoint has just
+one neighbour in this independent set, contrary to
+Lemma~\ref{pre:hall}. Hence $v$ occurs at least twice in $R$.
+There are at least $12-4=8$ such points by Theorem~\ref{eleven:main}
+and~\eqref{pre:link}.
+\item For every $t\in R$, every edge of $G-t$ meets every edge of
+$H-t$. Otherwise, adjoining the fixed pairs and taking $xt$ gives
+three vertex-disjoint rows. In particular every edge on one side
+is a two-point cover on the other.
+\end{enumerate}
+
+\hd{Orders at least eight}
+When $m\ge9$, at least $(m-1)/2+2$ points of $U$ survive each
+deletion. For $m=8$ use Lemma~\ref{independent:eight}. In both cases
+$H-t$ is a matching, possibly with isolates, for every $t\in R$.
+Lemma~\ref{independent:small} gives $t\subseteq V$ and $h\le7$,
+contradicting the first constraint.
+
+\hd{Orders six and seven}
+Let $6\le m\le 7$. Some point $v$ of $R$ lies outside $U$.
+For any $t\in R$ through $v$, at least $m-2$ points of $U$ survive.
+By Lemma~\ref{independent:small}, $H-t$ is a matching, $t\subseteq V$,
+and $h$ is five or seven. In particular every point of $R$ outside $U$ belongs to $V$.
+If any such $t$ leaves an edge of $H$, its ends belong to $U$ and
+$t$ must remove exactly two points of $U$ (otherwise no two-point
+cover is possible). All points of $V\del t$ are then endpoints of the
+matching, so $V\del U=\{v\}$ for that choice of $v$.
+Otherwise every triple of $R$ meeting the exterior of $U$ annihilates
+$H$. There are at most two such triples, complements in $V$ of
+disjoint nonedges. Each exterior point occurs in both. Since the two
+triples intersect in a singleton and together use $V$, we have
+$V\del U=\{v\}$ also in this case.
+Thus $m=7$ and $R$ uses all of
+$U\cup\{v\}$. Write $Y=V\del\{v\}$.
+
+If $h=7$, deleting any triple through $v$ leaves two disjoint edges
+of $H$ on four points of $Y$. The unique point of $U\del Y$ must
+be isolated in $G-t$, as an edge using it could not meet both.
+At least two neighbours had to be removed from $U$, so $t\del\{v\}$
+is uniquely determined. This contradicts the two occurrences of $v$.
+
+If $h=5$, put $Z=U\del Y$, of size three. A triple in $R$ using at
+least two points of $Z$ would remove at most one point of $V$.
+Then $G-t$ would be a matching of two edges, all four endpoints in
+$Y$, by Lemma~\ref{independent:small}. This forces $t=Z$, leaving
+$H$ intact and without a two-point cover. Consequently each triple
+of $R$ through a point of $Z$ uses two points of $Y$, since triples
+through $v$ lie in $V$.
+
+If some $t$ through $v$ leaves an edge of $H$, then $Z$ is independent
+in $G$, as this edge lies in $Y$. Every point of $Y$ then sees at
+least two points of $Z$ by Lemma~\ref{pre:hall}. Take $t'\in R$ through
+a point of $Z$. Each of the two remaining points of $Y$ still sees a
+remaining point of $Z$. Every edge of $H-t'$ must therefore contain
+both remaining points of $Y$, impossible since there are at least two
+edges. If instead both triples through $v$ annihilate $H$, then $v$
+sees all of $Y$ in $H$. For the same $t'$ there are two edges from $v$
+to the remaining points of $Y$. Since $v\notin U$, every edge of $G-t'$
+must contain both of those points. This leaves at most one edge on
+four survivors, contrary to Lemma~\ref{independent:small}.
+
+\subsection{The five-point supports}
+Every active pair in $S$ has a disjoint active pair there, as the
+remaining three points cannot be independent. All of these links
+therefore have order five. For our fixed $x$, triples of $T_x$
+containing another $y\in S$ can be covered using at most four pairs
+per $y$, by adjoining $y$ to all but one point of the support of
+$G_{xy}$ when $xy$ is active. Thus $\tau(R)\ge 23-16=7$.
+
+Write $C=U\cap V$. Both graphs on five points are complete apart from
+at most two disjoint nonedges. If $t\in R$ uses at most one point of
+$U$, then $H-t$ is a matching by Lemma~\ref{independent:small}.
+In particular $t\subseteq V$ and any surviving edge lies in $C$.
+The same is true with the sides exchanged.
+
+\hd{At most two common points}
+At most three triples meeting $U$ at most once are possible. Up to two
+annihilate $H$ and at most one leaves the only possible edge in $C$.
+These triples in $V$ cost at most two pairs, as three triples on five
+points must repeat a pair. The other side costs at most two further
+pairs. Pay $C$ if it is a pair. An uncovered triple now has one common
+point and one exclusive point of each side. The two remaining graphs
+on three points each have edges. They must have a common point,
+forcing $|C|=2$, and every edge on either side must pass through the
+one surviving common point. Thus the two surviving exclusive points
+on each side form a nonedge. Among three exclusive points there is
+at most one nonedge. The two deleted exclusive points are therefore
+fixed, so their pair completes a cover of cost at most six.
+
+\hd{Three common points}
+There is a point of $R$ outside the union of the supports. A triple
+through it must remove two common points. All edges on the surviving
+three points of either side must use the single common survivor.
+The two exclusive points on each side are therefore nonadjacent.
+Pay both exclusive pairs and the three pairs in $C$. An uncovered
+triple must have one common point and one exclusive point on each
+side. On each side the surviving exclusive point sees both surviving
+common points, giving disjoint edges.
+
+\hd{Four common points}
+Denote the exclusive points by $a,b$. Again a triple through a point
+outside the union removes two common points. On the surviving points
+$a,b$ must see exactly one common point each, the same one, to avoid
+disjoint edges. There is thus a point $z\in C$ adjacent to neither
+$a$ in $G$ nor $b$ in $H$. It is unique by minimum degree three.
+Every triple of $R$ using a point outside the union removes two points
+of $C\del\{z\}$. Pay the three pairs on $C\del\{z\}$ and the three
+pairs on $\{a,b,z\}$. This covers those triples and also every
+triple in the union.
+
+\hd{Conclusion}
+All three cases contradict $\tau(R)\ge7$. Hence any two disjoint
+active pairs in $S$ have equal supports. The graph on active pairs of
+$S$ joining disjoint pairs is connected. Otherwise take $ab,cd$ in one
+component. In another component each pair must meet both, and that
+component has an edge, say $ac,bd$. No pair using the fifth point can
+meet both pairs in the first component or both in the second. It would
+join the two components. This leaves an isolated point of $S$, already
+excluded.
+
+There is therefore a common support $U$ of order five. Each $t\in R$
+uses at least two of $U$, since otherwise $t$ would be contained in
+$V=U$. Every other triple of $T_x$ contains a pair of this same support
+by definition. The ten pairs in $U$ cover $T_x$, contradicting
+\eqref{pre:link} and proving Theorem~\ref{independent:main}.
+\hfill$\square$
+
+\section{A row with four strong faces}\label{strong}
+
+We establish a graph estimate for use both in the order bound
+and in the analysis on fourteen points. A face is \emph{strong} if it has at least three tips.
+We will need all four faces of a single row to be strong.
+
+\begin{lemma}\label{strong:quarter}
+In an irreducible graph of order at most twelve, with $m$ edges
+and $\ell$ vertices of degree two, $4\ell<m$.
+\end{lemma}
+\begin{proof}
+Suppose $4\ell\ge m$. The minimum degree bounds in
+Lemma~\ref{pre:hall} allow us to assume order at least seven and
+$\ell>0$. Let $H$ consist of the other $h$ vertices. The vertices
+of degree two contain no cycle. Such a cycle would be a component.
+Choosing alternate edges up to a maximum matching, we can pay
+one vertex for each intervening edge, paying the unmatched vertex in
+the odd case for its two incident edges.
+
+The degree-two vertices thus form paths between members of $H$,
+with at least one internal vertex per path. Draw an auxiliary
+edge between the two ends of each such path in $H$. This gives a
+forest, even counting loops and parallel pairs as cycles. Indeed,
+orient any cycle. On the path starting at $a$ with internal vertices
+$x_1,\ldots,x_t$ in that order, choose
+\[
+  \begin{cases}
+  x_1x_2,x_3x_4,\ldots,x_{t-1}x_t,&t\text{ even},\\
+  ax_1,x_2x_3,\ldots,x_{t-1}x_t,&t\text{ odd}.
+  \end{cases}
+\]
+Only the starting end in $H$ can be used, so this is a matching.
+Pay every cycle vertex in $H$, one per path. On a path contributing
+$k$ edges we have at most $k-1$ further contacts left to cover, one
+between successive chosen edges. This contradicts irreducibility.
+
+We have $3h+2\ell\le2m\le8\ell$. Since there is a path and no
+loop, $2\le h\le8$. If the forest has $r$ edges, the paths
+use $\ell+r$ graph edges, leaving at most $3\ell-r$ within $H$.
+
+\hd{Finite verification}
+For each $h$, take
+$\max\{7-h,\lceil h/2\rceil\}\le\ell\le12-h$.
+The program \key{strong.cpp} lists forests with positive path
+parameters $t$ summing to $\ell$, in nondecreasing order.
+Relabel vertices in order of first appearance, with the older
+endpoint first. This also allows two new endpoints in one step.
+To discard repeats, encode each rooted tree as the sorted list of
+its children's encodings, each preceded by the letter recording
+$t$, and enclose the list in parentheses. Minimise over roots
+and sort the component encodings. The string can be parsed back
+into the decorated forest. For one of each type, try the possible
+edges on $H$, assigning the higher-index neighbours of each vertex
+in turn. Keep the edge budget and require all degrees in $H$ to
+reach three, pruning if any deficit exceeds the available neighbours
+or the sum of deficits exceeds twice the remaining budget.
+
+In each graph test payments $S$ of size from one to half the order.
+Let $I$ be the isolates after deleting $S$, and let $q$ count the
+components consisting of one edge. If the subgraph induced by
+$S\cup I$ has a matching of size at least $|S|-q$, use this matching
+and the $q$ isolated edges. All other edges incident to the matching
+meet $S$. This sufficient rejection test, with ordinary matching
+recursion at one vertex, rejected all $15\,214\,396$ presentations.
+The counts for increasing $\ell$ are
+\[
+\begin{array}{c|rrrrrr}
+h &&\multicolumn{4}{c}{\text{Graphs examined}}\\\midrule
+2&0&0&0&0&0&0\\
+3&2&2&3&3&4&4\\
+4&49&82&132&197&265&348\\
+5&475&2856&5313&10453&16625\\
+6&265&74154&362739&840021\\
+7&301166&13549324\\
+8&49914
+\end{array}
+\]
+As a second check, \key{strong-core.cpp} starts with the graph on
+$H$, up to isomorphism, and tries all possible path forests. It
+rejects all $7\,652\,304$ presentations under this different symmetry
+convention.
+\end{proof}
+
+\begin{corollary}\label{strong:row}
+If $n\le14$, some row $A$ has all four faces strong.
+\end{corollary}
+\begin{proof}
+Sum the lemma over active pair links. Every triple with just two tips
+gives three degree-two vertices, one in each of its pair links.
+Each row gives six graph edges, counting the links separately.
+If $b$ triples have just two tips, $12b<6|\F|$, so the $2b$ incidences
+with these triples miss a row.
+\end{proof}
+
+\section{Bounding the order by fourteen}\label{order}
+
+We work with the minimal family $\F$ of Section~\ref{prelim}. Every
+active point has at least twelve neighbours in the graph of active
+pairs by Theorem~\ref{eleven:main} applied to its point link. We also
+use the five-point property of Theorem~\ref{independent:main}, namely that
+every five active points contain an active triple.
+
+\subsection{Deleting vertices in a pair link}
+
+For a graph $G$ write $G-S$ for deletion of a set of vertices,
+ignoring any points of $S$ outside the support of $G$. In this
+subsection keep the resulting isolated vertices. A two-point cover
+of a graph is a pair meeting every edge.
+
+\begin{lemma}\label{order:deletion}
+Let $G$ be the link graph of an active pair.
+\begin{enumerate}
+\item Deleting at most two vertices leaves two adjacent edges.
+If the resulting graph admits two two-point covers with exactly one
+point in common, $G$ had order five and two vertices were deleted
+from its support.
+\item If deleting at most three vertices leaves a matching, possibly
+empty, exactly three vertices were deleted from the support and
+$G$ had order five or seven. At order seven the matching consists
+of two edges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are the two parts of Lemma~\ref{independent:small}. In
+particular, for order at least seven, deleting at most two points
+leaves at least $(m-1)/2+2$ of the original $m$ vertices.
+\end{proof}
+
+\subsection{Seven points containing no row}
+
+\begin{lemma}\label{order:seven}
+Let $W$ be any set of seven active points containing no row.
+If the graph of absent pairs in $W$ has maximum degree at most two,
+then $W$ contains two disjoint active triples. The degree condition
+holds in particular when $n\le15$.
+\end{lemma}
+
+\begin{proof}
+Suppose instead that the family $D$ of active triples in $W$ is
+intersecting. It contains a triple in every five points of $W$.
+Write $X$ for all active points outside $W$ and put
+$P(Z)=\{a\in X:Za\in\F\}$ for $Z\in D$. All tips of $Z$ lie in
+$P(Z)$, and there are at least two of them. The support of the
+link graph $G_e$ of an active pair $e\subset W$ consists of
+\[
+  B_e=\{v\in W:ev\in D\}\quad\text{and}\quad
+  Y_e=V(G_e)\cap X .
+\]
+The set $B_e$ is independent as $W$ contains no row.
+
+\hd{Two complementary pairs}
+Fix $Z\in D$ and partition $W\del Z$ into active pairs $e,f$.
+For every $a\in P(Z)$ each edge of $G_e[X\del\{a\}]$ meets every
+edge of $G_f[X\del\{a\}]$. Otherwise adjoining the respective bases
+and taking $Za$ gives three disjoint rows. The two graphs are obtained
+by deleting at most $1+|B_e|$ and $1+|B_f|$ support vertices.
+We claim that
+\begin{equation}\label{order:sum}
+                      |B_e|+|B_f|\ge2 .
+\end{equation}
+Indeed, if $|B_e|\le1$ and $|B_f|=0$, the first graph has two adjacent
+edges by Lemma~\ref{order:deletion}. Each is a two-point cover of
+the second, impossible since the latter lost at most one vertex.
+The reversed case is identical.
+
+If $|B_e|=|B_f|=1$, the same argument in both directions forces each
+original graph to have order five and to lose two vertices. Thus
+\begin{equation}\label{order:oneone}
+  |Y_e|=4,\qquad P(Z)\subseteq Y_e,\qquad
+  P(ev)\subseteq Y_e,\quad |P(ev)|\ge3\quad(B_e=\{v\}).
+\end{equation}
+Here $a$ was arbitrary in $P(Z)$, and the degree of $v$ is at least
+three. The same holds for $f$.
+
+Suppose $|B_e|=2$ and $|B_f|=0$. For every tip $a$ of $Z$, the first
+graph after deletion is a matching, since two adjacent edges would
+give the same contradiction as in~\eqref{order:sum}. By the second
+part of Lemma~\ref{order:deletion}, $G_e$ has order five or seven
+and $a\in Y_e$. At order seven the two disjoint edges left would
+each cover $G_f[X\del\{a\}]$. A two-point cover after at most one
+deletion forces $G_f$ to have order five and $a$ to belong to its
+support, by the strict lower bound on its vertex cover number.
+The four other vertices of $G_f$ have degree at least two after
+deletion, so each of the covering pairs must use two of these four
+vertices. Each is a nonedge of $G_f$ because the other covers every
+surviving edge. The nonedges of $G_f$ form a matching on its five
+vertices by the minimum degree bound. They cannot give a perfect
+matching of the four survivors for two different choices of $a$.
+This excludes order seven. At order five, each vertex of $B_e$ has
+at least three neighbours, all in $Y_e$. We have proved
+\begin{equation}\label{order:twozero}
+       |Y_e|=3,\qquad P(Z)\subseteq Y_e,\qquad
+       P(ev)=Y_e\quad(v\in B_e).
+\end{equation}
+
+\hd{Enumeration on seven points}
+Let $K$ be the graph of absent pairs in $W$. It has maximum degree at
+most two by hypothesis and is triangle-free by Corollary~\ref{cross:missing}.
+We enumerate $D,K$ in \texttt{intersecting} in \texttt{checks/order15.js}.
+The $21$ pair variables indicate membership in $K$, and the $35$
+triple variables indicate membership in $D$. Require the two graph
+conditions on $K$, forbid pairs of $K$ in any member of $D$, require
+$D$ to be intersecting and require a member of $D$ in each five-set.
+By relabelling we may include $012$ in $D$. For each partition into
+$Z,e,f$ as above impose~\eqref{order:sum} whenever $Z\in D$ and
+$e,f\notin K$. The ten candidate triples extending $e$ or $f$ in $W$
+are distinct. Requiring at least two is equivalent to requiring at
+least one in each list formed by omitting one of the ten.
+
+The code propagates clauses with only one remaining literal, rejects
+a branch when a clause fails and branches on both values of the first
+unassigned variable, taking triples first. It rechecks all clauses
+at every solution. There are $5\,353$ nodes and $534$ solutions.
+In six solutions every pair of $W$ lies in exactly one triple of $D$.
+In the remaining $528$, $D$ has support of size six and every pair
+of this support lies in exactly two triples of $D$. We give the
+additional tests on the latter solutions below.
+
+\hd{Each pair used once}
+Call the triples of $D$ lines. Each point $v$ lies on three lines,
+sharing just $v$ with one another. Let $e$ be the pair opposite $v$
+on any one of these lines. For either of the other lines $Z$ through
+$v$, the pair $e$ is disjoint from $Z$ and the remaining pair $f$
+is also active. Hence~\eqref{order:oneone} gives
+\[
+          Q_v=\bigcup_{Z\in D,\ v\in Z}P(Z)\subseteq Y_e,
+          \qquad |Q_v|\le4 .
+\]
+Every line has at least three tips by~\eqref{order:oneone}.
+A row through $v$ using three points of $W$ meets $Q_v$. A row
+through precisely $v,w$ in $W$ uses two points of $Y_{vw}$.
+At least three of the four points of $Y_{vw}$ are in $Q_v$, coming
+from the tips of the line on $vw$. Such a row also meets $Q_v$.
+
+Suppose $vt\in\F$ with $t\subseteq X$ disjoint from $Q_v$.
+Choose a line $Z$ avoiding $v$ and a pair $e$ avoiding both $Z$ and $v$.
+The line on $e$ meets $Z$ in its third point $w$. Thus $Y_e$ contains
+$Q_w$, in particular $P(Z)$ and the tips of the line on $vw$.
+The latter tips also belong to $Q_v$. Consequently $t$ deletes at
+most one point of $Y_e$ and leaves at least two choices $a\in P(Z)$.
+The graph $G_e[Y_e]$ has minimum degree at least two on four points.
+After deletion of $t$ it still has at least two edges. Each available
+$a$ would have to meet every such edge, since otherwise that edge
+with $e$, together with $Za$ and $vt$, gives three disjoint rows.
+Two distinct points cannot each meet every one of two distinct edges.
+Thus $Q_v$ meets every member of $T_v$, contrary to~\eqref{pre:link}.
+
+\hd{Each pair of a six-set used twice}
+Let $V$ be the support of $D$ and $w$ the seventh point. Mark a pair
+$e\subset V$ if there exists $v\in V\del e$ with $wv$ active and
+$Z=V\del(e\cup\{v\})\in D$. Then $|B_e|=2$ and $|B_{wv}|=0$.
+By~\eqref{order:twozero} both triples of $D$ through $e$ have palette
+$Y_e$ of size three. In each of the $528$ solutions the code checks
+the following two properties.
+\begin{enumerate}
+\item All triples of $D$ are connected by steps sharing a marked pair.
+\item Some $v\in V$ with $wv$ active has all five incident pairs in $V$
+marked and admits a triple $Z\in D$ avoiding $v$ for which
+$e=V\del(Z\cup\{v\})$ is marked.
+\end{enumerate}
+The first test starts with one triple and repeatedly adds all triples
+sharing a marked pair with an included one. The second tries the six
+points and the eligible triples for each.
+
+All palettes are therefore the same three-set $Y$. For the point $v$
+of the second test, the set $Y\cup\{w\}$ meets every member of $T_v$.
+Indeed a row through $v$ using another point of $V$ contains a marked
+pair, so the two remaining points include a member of $Y$ by independence
+of $B_e$ in the corresponding pair link. If a row $vt$ with
+$t\subseteq X$ avoids $Y$, choose $Z,e$ from the second test.
+The graph $G_e[Y]$ has an edge since each of its three vertices has
+degree at least three in $G_e$ and only two possible neighbours outside
+$Y$. Take the remaining point of $Y$ as a tip of $Z$. This gives
+three disjoint rows, again impossible. Thus in this case too we have
+a point transversal of $T_v$ of size at most four, contradicting
+\eqref{pre:link}.
+\end{proof}
+
+\subsection{Reciprocal exchanges}
+
+\begin{proposition}\label{order:main}
+The number $n$ of active points is at most fourteen.
+\end{proposition}
+
+\begin{proof}
+Suppose $n\ge15$. Take any disjoint rows $A,B$, which exist by
+\eqref{pre:transversal}. Put $X=A\cup B$ and let $W$ be the other
+$n-8$ active points. There is no row in $W$. Two disjoint active
+triples $Z,T$ exist in $W$. For $|W|=7$ this follows from
+Lemma~\ref{order:seven}. For $|W|\ge8$ choose an active triple in
+any five points of $W$, then one in five remaining points.
+
+\hd{Separated palettes}
+Suppose first that $P(Z)\subseteq A$ and $P(T)\subseteq B$,
+interchanging $Z,T$ if needed. Let $a,b$ be two distinct tips of $Z$.
+Write $A-a$ for $A\del\{a\}$. Every completion of $A-a$ other than
+$a$ lies in $Z$. Indeed one in $W\del Z$ leaves $B$ and $Za$ free.
+One in $B$ leaves $Za$ and $T$ extended by a different point of $B$
+free. There must be a second completion by Lemma~\ref{pre:hall}.
+Choose $z,w\in Z$ with $(A-a)z,(A-b)w\in\F$.
+
+Every point set meeting all rows contained in $A\cup Z$ contains at
+least one of the nine pairs displayed below.
+\[
+         ab,\quad az,\quad bw,\quad
+         xy\quad(x\in A\del\{a,b\},\ y\in Z).
+\]
+Indeed it meets $A$, and unless it contains both $a,b$ it must meet
+$Z$ to hit $Za,Zb$. If its sole point of $A$ is $a$, it contains $z$
+to hit $(A-a)z$, and the same reasoning applies to $b,w$.
+
+Take the analogous nine pairs for $B\cup T$. Choose
+$u\in W\del(Z\cup T)$. Each triple of $T_u$ must meet all rows
+inside at least one of $A\cup Z$ and $B\cup T$. Otherwise an unhit
+row in each set and the row at $u$ would be disjoint.
+The eighteen pairs would cover $T_u$, contradicting~\eqref{pre:link}.
+
+\hd{Mixed palettes}
+By Lemma~\ref{cross:dichotomy} we have $P(Z)=P(T)=\{a,b\}$ with
+$a\in A$ and $b\in B$, using new names for the tips. The triples
+$A-a$ and $B-b$ also have precisely those two tips. For $A-a$ a tip
+in $W$ would have to belong to both $Z$ and $T$, by considering
+the disjoint pairs of rows $B,Za$ and $B,Ta$. A tip in $B-b$ leaves
+$Za,Tb$ free. Since there must be at least two tips, only $a,b$ are
+possible and both occur. The argument for $B-b$ is symmetric.
+
+In particular \emph{every} pair of disjoint rows admits a reciprocal
+exchange. One point in each can be exchanged for the other, and each
+triple left after removing the exchanged point has exactly those two
+points as tips. We use both the quantifier over rows and the exact
+number of tips.
+
+\hd{Four blocks}
+Fix the four disjoint triples $A-a,B-b,Z,T$ as blocks, all with tips
+$a,b$. Call every point outside these blocks and $\{a,b\}$ a remaining
+point. There is at least one. No two remaining points form an active
+pair. Indeed a row containing both that avoided $a,b$ would leave
+two blocks untouched, which could be completed by $a,b$. Hence if
+the pair were active its link would be covered by $a,b$, impossible
+by Lemma~\ref{pre:hall}.
+
+Fix a remaining point $u$. No active triple contains $u$ and two
+points $x,y$ of the same block. To see this, take as disjoint rows
+two other blocks extended by $a$ and $b$, respectively. Both $uxy$
+and the fourth block would then lie outside those rows and be disjoint.
+The fourth block has palette $\{a,b\}$, so by Lemma~\ref{cross:dichotomy}
+the palette of $uxy$ would be the same. In $G_{xy}$ the third point
+of the original block and $u$ would be independent and have only two
+neighbours between them, contrary to Lemma~\ref{pre:hall}.
+
+Consider a row $U$ through $u$ avoiding $a,b$. Its other three points
+lie in three distinct blocks. Let $C$ be the fourth. Use a reciprocal
+exchange with $Ca$ and one with $Cb$. The point entering $U$ in each
+exchange must belong to $C$. Otherwise $C$ itself would acquire a tip
+in $U$. The point leaving $U$ cannot be $u$, since the other row after
+exchange would contain $u$ and two points of $C$.
+
+The two points leaving $U$ must be different. If the same $x$ left
+in both exchanges, the entering point $y\in C$ would also be the
+same, since $U-x$ has just two tips. In the graph $G_{C-y}$ the
+vertices $a,b$ would then both have neighbourhood exactly $\{x,y\}$.
+Indeed the reciprocal exchange specifies both tips of each of
+$(C-y)a,(C-y)b$. This contradicts strict expansion.
+
+\hd{The last pair link}
+Choose a block point $v$ forming an active pair with $u$. This is
+possible because $u$ has at least twelve neighbours and none is
+another remaining point. Put $G=G_{uv}$. Apart from $a,b$ when present,
+there are at most nine vertices in $G$, from the three blocks other
+than the one containing $v$. Call them ordinary vertices.
+
+Each edge $pq$ with ordinary endpoints gives a row $U=uvpq$ as above.
+The two distinct points leaving $U$ in the exchanges belong to
+$\{v,p,q\}$, so at least one of $p,q$ leaves. If $p$ leaves then
+$uvq$ has precisely two tips, $p$ and a point of the omitted block.
+In $G$ this means $q$ has degree two and no neighbour in $\{a,b\}$.
+Likewise if $q$ leaves, $p$ has this property.
+
+Let $L$ be the ordinary vertices of degree two having no neighbour
+in $\{a,b\}$, and $H$ the other ordinary vertices. Put
+$\ell=|L|$, $h=|H|$. Thus $H$ is independent and $L$ is nonempty,
+since $a,b$ cannot cover $G$. The graph on $H\cup L$ is a forest.
+In fact a cycle on $L$ alone is a component, and any other cycle
+would be made of paths between successive points of $H$, each with
+at least one internal vertex and all internal vertices of degree two.
+The cycle argument in Lemma~\ref{strong:quarter} rules out both,
+including a path back to a single point of $H$.
+
+By Lemma~\ref{pre:trees} it is a single tree. In fact both tips
+must occur, since deleting just one vertex could not leave a tree.
+Every vertex of $L$ has degree two within the tree and every leaf
+belongs to $H$. Suppressing the vertices of $L$ gives a tree on $H$,
+each edge of which represents a path with at least one internal
+vertex since $H$ is independent.
+
+Root the tree on $H$ at a neighbour of $a$. Along each path from
+parent to child, pair consecutive internal vertices starting at
+the parent end. If one internal vertex remains, match it with the
+child. This is a matching, since each nonroot vertex has just one
+parent and the parent end of a path is never used on it.
+Pay all $h$ vertices of $H$. On a path contributing $k$ matched
+edges, only $k-1$ further payments are needed for internal edges
+between successive selected edges. There are $h-1$ paths, so the cost
+is one more than the size of the matching. Add the edge $ab$ if it
+exists and otherwise join $a$ to the root. All further contacts at
+the tips are already paid for. This contradicts irreducibility,
+proving the proposition.
+\end{proof}
+
+\section{Two sets of seven points}\label{sectors}
+
+We now take $n=14$. Smaller orders are excluded by~\cite{shadow},
+which allows as many as 36 missing rows all four of whose faces
+are active. Here the number of such rows is zero.
+Fix a row $A$ as in Corollary~\ref{strong:row}, and any row $B$
+disjoint from $A$. Write $W_0$ for the remaining six points.
+
+\begin{proposition}\label{sectors:main}
+The active triples in $W_0$ are pairwise intersecting.
+\end{proposition}
+\begin{proof}
+Suppose two disjoint active triples $Z,T$ partition $W_0$.
+In the mixed case of Lemma~\ref{cross:dichotomy} both have tips
+$a\in A$ and $b\in B$. A tip of $A\del\{a\}$ in $W_0$ leaves one
+of $aZ,aT$ free, giving three disjoint rows with $B$. A tip in
+$B\del\{b\}$ leaves $aZ,bT$ free. This leaves only $a,b$ available,
+contrary to strength.
+
+In the separated case suppose $Z$ has its tips in $A$, and $T$ in
+$B$. Put $X=A\cup Z$ and $Y=B\cup T$. In each part the internal
+rows have empty intersection, since $Z$ and $T$ each have at least
+two tips. Write
+\[
+  D_X=\{R\subseteq X:X\del R\in\F\},
+  \qquad D_Y=\{R\subseteq Y:Y\del R\in\F\}.
+\]
+These are triple systems. No $R\in D_X$ has a tip in $Y$, as the
+resulting row would be disjoint from $X\del R$ and from some
+internal row of $Y$ avoiding that tip. The internal completions
+correspond bijectively to members of $D_X$ disjoint from $R$.
+Thus every member has zero or at least two disjoint partners.
+At least one disjoint pair exists since $Z\in D_X$ and has tips.
+The same assertions hold for $D_Y$.
+
+\hd{A graph on seven points}
+In any triple system $D$ with these properties on seven points
+there is a graph $J$ in its pair shadow, with a vertex cover $C$,
+such that every triangle of $J$ belongs to $D$ and
+\[
+  |E(J)|\ge 12,\qquad |E(J)|-|C|\ge 9 .
+\]
+Indeed label a disjoint pair $012,345$. By the extra disjoint
+partners, we may assume $016,346$ also occur. The triple $016$
+forces another triple consisting of $2$ and two points of $345$.
+Similarly $346$ forces $5$ with two points of $012$. Interchanging
+$0,1$ or $3,4$ and exchanging sides gives three possibilities,
+\[
+  (234,015),\quad (235,015),\quad (235,025).
+\]
+In the third one, $235$ has partner $016$ and forces a further
+partner among $014,046,146$. The table gives $J$ by taking the
+pair shadow of $012,345,016,346$ and the indicated extra triples,
+then removing the displayed pairs. The last two columns give
+a vertex cover and the edge count.
+\[
+\begin{array}{llcr}
+\toprule
+\text{Extra triples}&\text{Remove}&C&|E(J)|\\\midrule
+234,015&01,34&256&12\\
+235,015&25&0134&13\\
+235,025,014&25,45,46&013&12\\
+235,025,046&45&0236&13\\
+235,025,146&25&0134&13\\\bottomrule
+\end{array}
+\]
+In every row all triangles are among the indicated triples, including
+the four fixed ones. This can be checked directly on the listed pairs.
+
+\hd{The cost across the two parts}
+Fix $u\in X$ and let $W=X\del\{u\}$. In $W$ form the graph $H$
+of pairs $e$ with $ue\in D_X$. Write $I$ for its isolated vertices
+and $K$ for any triangle-free subgraph of $H$. Use the graph $J$ and
+cover $C$ just constructed for $D_Y$. Pay all pairs of $W$ outside
+$K$, all pairs of $Y$ outside $J$, and all pairs from $I$ to $C$.
+Then
+\begin{equation}\label{sectors:cost}
+  \tau(T_u)\le 36-|E(K)|-|E(J)|+|I|\,|C|.
+\end{equation}
+Indeed, a triple in $W$ is covered since $K$ has no triangle.
+A triple in $Y$ belonging to $T_u$ cannot be in $D_Y$, hence cannot
+be a triangle of $J$. A pair in $W$ with a point of $Y$ cannot use
+an edge of $H$ because its union with $u$ would be in $D_X$ and
+have an exterior tip. Finally take $w\in W$ with $wyz\in T_u$ and
+$yz\in E(J)$. Some row inside $Y$ avoids $y,z$ since this pair lies
+in the shadow of $D_Y$. If $wv\in E(H)$ then $X\del\{u,w,v\}$
+would be the third disjoint row. So $w\in I$, giving the payment.
+
+If $I$ is empty, a spanning forest of $H$ has at least three edges
+and the cost is at most 21. Thus every point of the pair shadow of
+$D_X$ misses some neighbour. It suffices to find a point $u$ with
+$|I|=1$ and a triangle-free $K$ of five edges, since the cost would
+then be at most 22, contradicting~\eqref{pre:link}.
+
+\hd{Using the four strong faces}
+Write $Z=012$ and $A=abfg$, with $a,b$ two tips of $Z$. Thus
+$012,afg,bfg\in D_X$. For each $s\in\{a,b\}$ the face $A\del\{s\}$
+belongs to $D_X$, as its complement in $X$ is $sZ$. Its at least
+three tips are internal, one being $s$. We obtain two indices
+$i\in Z$ with $s(Z\del\{i\})\in D_X$. Denote a chosen set of two
+such indices by $M_s$. In the pair shadow of $D_X$, each of $a,b$
+now sees everyone except the other. Each $i\in Z$ sees both $a,b$
+and both other points of $Z$, so it cannot see both $f,g$.
+
+Let $s,t$ denote $a,b$ in either order. For $i\in M_s$ the triple
+$s(Z\del\{i\})$ has disjoint partner $tfg$. Another partner must
+use $i$ and two of $t,f,g$. Since $ifg$ is impossible this gives
+$itc(i)\in D_X$ with $c(i)$ uniquely determined in $\{f,g\}$. This
+defines $c$ on $M_a\cup M_b$. No colour can occur at all three
+points of $Z$, as the colour itself would have no missing neighbour.
+
+If one $M_s$ uses both colours, fix that $s$. Otherwise $M_a=M_b$,
+since these sets meet and the union cannot have size three with a
+common colour. In the latter case choose either $s$. Take $u=t$,
+so $I=\{s\}$. In $H$ take the five edges
+\[
+  fg,\qquad ic(i)\quad(i\in M_s),\qquad
+  Z\del\{j\}\quad(j\in M_t).
+\]
+
+A triangle would need two points of $M_s$ of the same colour joined
+by one of the chosen edges in $Z$. In the common-colour case
+$M_s=M_t$ and precisely that pair is absent. Thus $K$ exists
+and~\eqref{sectors:cost} finishes the proof.
+\end{proof}
+
+\section{Six points and eight exterior points}\label{fourteen:six}
+
+Here and in the two sections that follow, let $\F$ be an irreducible
+family of four-sets on fourteen active points, with no three members
+disjoint as sets of points. Call its members rows. Write $T_v$ for
+the link of a point and $p_v=\nu(T_v)$. We use
+\[
+  \tau_1(T_v)\ge6,\qquad p_v\ge11,\qquad \tau(T_v\del P)\ge2p_v+1
+\]
+for every maximum packing $P$ of $T_v$. In particular the last bound
+holds also for $\tau(T_v)$. We call a subset active if it is contained
+in a row. The inactive pairs form a matching, and every five points
+contain an active triple.
+
+\subsection{Two successive matchings in a graph}\label{fourteen:twice}
+
+We record a test used several times below. Let $G$ be the link graph
+of an active pair $vw$. In the triple system $T_v$, its edges correspond
+to the triples through $w$. Suppose that for an integer $l\ge2$,
+\begin{enumerate}
+\item $M$ is a maximal matching of $G$ of size $h\ge l-1$, and the
+edges of $G\del M$ can be covered by $h+2$ points,
+\item $N$ is a matching of $G\del M$ of size $j\ge l$, and the edges
+of $G\del(M\cup N)$ can be covered by $j$ points.
+\end{enumerate}
+Then
+\begin{equation}\label{fourteen:two}
+                            p_v\ge10+l .
+\end{equation}
+Indeed, suppose $p_v\le9+l$. The $h$ triples given by $M$, together
+with all triples touching them, can be covered by the $h$ pairs in $M$
+and the pairs joining $w$ to the first point cover. If the $h$ triples
+do not extend to a maximum packing, the remaining triples have packing
+number at most $p_v-h-1\le9$. By \cite[Theorem~1]{nine} the whole
+system has a cover of size at most $2h+2+2(p_v-h-1)=2p_v$.
+Hence there is a maximum extension $P$. By maximality of $M$ the
+link of $w$ in $T_v\del P$ is exactly $G\del M$. Now use $N$ and the
+second point cover at cost $2j$. The remaining packing number is at
+most $p_v-j\le9$. The same theorem gives a cover of $T_v\del P$ of
+size at most $2p_v$, again impossible.
+
+The graph test called \texttt{reject} below uses only a sufficient
+condition for a reduction. Take a nonempty point set $S$, write $I$
+for the isolated points of $G-S$, and let $q$ count its components
+consisting of a single edge. If $G[S\cup I]$ has a matching of size at
+least $|S|-q$, combine it with those $q$ isolated edges. All other
+edges touching the resulting matching meet $S$. This contradicts
+irreducibility of the pair link. The test only needs $2|S|\le|V(G)|$.
+
+\subsection{Lists on the eight points}
+
+\begin{proposition}\label{fourteen:noSix}
+Every point transversal of $\F$ has size at least seven.
+\end{proposition}
+
+Suppose there is a transversal $X$ of size six, padding a smaller one
+if necessary. Regard its elements as colours and put $Z=V\del X$.
+Let $E$ be the active triples in $Z$. Each $t\in E$ has a list
+$L(t)=\{a\in X:ta\in\F\}$ of at least two colours, by the minimum
+degree of a pair link. Denote the degrees in $E$ of a point $v$ and a
+pair $e$ by $D_v$ and $d_e$. The fifteen pairs in $X$ together with
+the $D_v$ pairs obtained by deleting $v$ from triples of $E$ cover
+$T_v$. Thus
+\begin{equation}\label{fourteen:sixD}
+                      D_v\ge 2p_v-14\ge8 .
+\end{equation}
+
+For an active pair $e\subset Z$ its link graph $G$ has $d_e$
+independent exterior points $z$, with neighbourhoods $L(ez)$, and
+$b$ active colours. Let $J=G[X]$. Strict Hall gives $d_e<b\le6$,
+so $D_v\le\lfloor7\cdot5/2\rfloor=17$.
+
+The graph $J$ has at least two edges. Otherwise, when $J$ has no
+edges, the bipartition violates strict Hall. When $J$ has just one
+edge, use it and match $d_e-1$ exterior points to colours avoiding
+its ends. This is possible by Hall's theorem after adding one common
+dummy neighbour to the exterior points. All other edges meet the
+$d_e$ exterior points, giving a reduction. For $d_e=0$ the assertion
+follows directly from the order and minimum degree of $G$.
+
+\hd{Local bounds}
+Suppose all lists at $e$ have size two or three. For either end $v$
+of $e$ the following statements hold.
+\begin{enumerate}
+\item For $2\le d_e\le4$ we have $p_v\ge10+d_e$, with the possible
+exception $d_e=3$ and $J$ complete on six colours.
+\item For $d_e=5$ we have $p_v\ge15$, with at most three lists of
+size two.
+\item If $J$ is contained in a triangle, then $d_e\ge2$ and every
+list at $e$ has size three.
+\end{enumerate}
+
+Here are the finite checks in \texttt{six-local.cpp}. For the first,
+take $d_e+1\le b\le6$ with $b+d_e\ge5$. Generate the multisets of
+$d_e$ lists of size two or three, keeping the lexicographically least
+sorted multiset under permutations of the $b$ colours. Try every
+labelled $J$. Of $10\,617\,568$ trials, after the minimum degree test,
+\texttt{reject} and the test \eqref{fourteen:two} with $l=d_e$, just
+one survives, of the indicated exceptional type. The routines
+\texttt{first} and \texttt{second} search for the two matchings by
+deleting the selected edges. In the first search the unmatched points
+must be independent. Vertex covers are tested by branching on the two
+ends of an uncovered edge.
+
+For the second, $b=6$ and each colour occurs at least twice in the
+lists. Strict Hall forces it to occur. If it occurs only once, assign
+it there and match the other four exterior points to distinct other
+colours by strict Hall. All remaining edges then meet the other five
+colours, a reduction. Hence there are at least twelve incidences, giving
+the asserted bound on lists of size two. Of $575\,757$ multisets of
+five lists, $22\,227$ pass strict Hall and the incidence test. For each,
+\texttt{assign\_twice} finds two systems of distinct representatives,
+differing at each position and both using some common colour of
+multiplicity two. The first matching is maximal and leaves a graph
+covered by the six colours. After the second matching the common colour
+has no remaining exterior incidence, so the other five colours cover
+all edges left. Apply \eqref{fourteen:two} with $l=5$.
+
+For the third, if $d_e\le1$ no colour outside the triangle can have
+degree two, so $G$ would have at most four points. Otherwise normalize
+$J$ to a two-edge path or a triangle on the first three colours. Try
+every multiset of lists without quotienting by colour permutations.
+In $1\,337\,724$ trials every instance with a list of size two fails
+the minimum degree test or is eliminated by \texttt{reject}.
+
+\subsection{What two disjoint triples force}
+
+Mark an active pair $e\subset Z$ if $Z\del e$ splits into two triples
+$t,u\in E$. For every edge $f$ of $J$, the lists $L(t)\del f$ and
+$L(u)\del f$ cannot have distinct representatives. Such representatives
+would give two disjoint rows avoiding the row $ef$.
+
+Both lists therefore have size at most three. Indeed, if one has size
+at least four, the other must equal $f$, allowing only one edge in $J$.
+When $|L(t)|=3$, we also have $L(u)\subseteq L(t)$. Otherwise any $f$
+contained in $L(t)$ leaves distinct representatives, and any $f$
+using a colour outside $L(t)$ must equal $L(u)$, again leaving at most
+one possible edge. With the inclusion established, $J$ lies in the
+triangle on $L(t)$.
+
+In the remaining case of two lists of size two, $J$ admits a point
+cover of size at most two. If the lists agree, every edge meets this
+list. If they meet in one point, all edges lie in the triangle on
+their union. If they are disjoint, the only possible edges are the
+lists themselves. Thus in every case $J$ has a two-point cover,
+excluding the complete graph on six points and also excluding $d_e=0$
+by strict Hall and the minimum order five. All lists at $e$ have size
+at most three. Indeed, for $z\in t$ with $ez\in E$, apply the same
+bound to $ez,u$, whose complementary pair $t\del\{z\}$ is active.
+The argument for $z\in u$ is identical.
+
+\hd{Exhaustion}
+The program \texttt{six-lists.py} uses Boolean variables for $E$, the
+matching of inactive pairs, the marks and the two list sizes $2$ and
+$\ge4$. Each of the latter two flags requires membership in $E$ and
+they exclude each other. Every five points contain a member of $E$,
+no member contains an inactive pair, $D_v\ge8$ and $d_e\le5$. The
+local bounds and \eqref{fourteen:sixD} give the following clauses.
+\begin{itemize}
+\item With no list of size at least four at $e$ and $d_e\ge4$, require
+$D_v\ge6+2d_e$ at each end. For $d_e=5$ allow at most three lists of
+size two.
+\item Each split as above with active complement forces its mark,
+$d_e\ge1$, and list sizes at most three on $t,u$ and at $e$. For
+$d_e\ge2$ require $D_v\ge6+2d_e$ at both ends.
+\item If in addition $|L(t)|=3$, require $d_e\ge2$ and no list of size
+two at $e$.
+\end{itemize}
+For counts, the prefix of length $i$ reaches threshold $j$ exactly if
+the previous prefix reached $j$, or it reached $j-1$ and the current
+entry is true. This gives the auxiliary variables in \texttt{thresh}.
+
+Cases 1 to 4 fix the number of inactive pairs to the case number. Use
+consecutive pairs of labels, sorting each pair by $D_v$, the pairs by
+their first entries' degrees and the remaining points by degree.
+When all pairs are active, every $t\in E$ has list size at most three,
+since its five-point complement contains a member of $E$. In case 5
+put a list of size two on the first triple. In case 6 all lists have
+size three. They cannot all agree, for then five colours omitting
+one outside the common list would meet all of $T_v$, contrary to
+$\tau_1(T_v)\ge6$. Indeed a triple in $T_v$ using a single colour uses
+one on a list, and one using two or more meets the five automatically.
+Disjoint triples have equal lists by the inclusion above. Require a
+nontrivial bipartition of $E$ with no disjoint triples in different
+parts, obtained for example by separating one list class from the
+others. Put the first triple in the first part. In both cases sort
+the first three points and the other five separately by degree.
+
+All six formulas are unsatisfiable, as certified by the clause
+replays described in Section~\ref{fourteen:replay}. This proves
+Proposition~\ref{fourteen:noSix}.
+
+\section{Deleting four points from a triple system}\label{fourteen:projection}
+
+\begin{lemma}\label{fourteen:seven}
+Let $T$ be a nonempty family of triples on at most thirteen points
+with no weak reduction. Deleting any four points leaves at least
+seven triples.
+\end{lemma}
+
+Pad to thirteen points. The bounds of \cite{nine,ten,five} give
+$p=\nu(T)\ge11$, $\tau_1(T)\ge6$ and $\tau(T\del P)\ge2p+1$ for every
+maximum packing $P$. The link graph of each active point has no
+matching with all other edges touching it covered by at most as many
+points as the size of the matching. Indeed, the pairs of the matching,
+together with pairs joining the point to the proposed cover, would
+give a weak reduction of $T$. Thus the graph properties and the
+two-matching test of Section~\ref{fourteen:twice} apply here too.
+
+Write $A$ for the four deleted points, $W$ for the other nine and $R$
+for the triples of $T$ within $W$. Write $D$ for the graph on $W$
+of pairs contained in any triple of $T$, $e$ for its size, $d_v$ for
+its degrees and $j_v$ for the degrees in $R$. The six pairs of $A$
+and the $e$ edges of $D$ cover $T$. For $S\subseteq W$ we may omit
+all edges of $D$ crossing from $S$ to $W\del S$ if we add all pairs
+between $A$ and $S$. Every triple of $R$ still has an internal pair.
+Let $m\ge n$ be the two largest degrees in $D$. Taking $S$ empty,
+the first point or both points gives, with $x_+=\max(x,0)$,
+\begin{equation}\label{fourteen:degrees}
+ \sum_{v\in W}d_v=2e\ge4p-10+2\big((m-4)_++(n-6)_+\big).
+\end{equation}
+For two points there are at least $m+n-2$ crossing edges. Moreover
+if $k$ points have degree sum $b$, then $2b\le2e+k(k-1)$ by counting
+internal edges twice.
+
+\hd{Tree components}
+Apply Lemma~\ref{pre:trees} to the link of $v\in W$ after deleting $A$. It has $d_v$
+remaining points on the original support, counting the newly isolated
+ones, and $j_v$ edges. Thus
+\begin{equation}\label{fourteen:tree}
+                                d_v\le3+j_v .
+\end{equation}
+For an inactive $v$ this holds directly.
+
+\hd{Small induced graphs}
+Mark these $d=d_v$ exterior points of the link graph. Write $j=j_v$
+for the number of edges they induce. We use the following restrictions.
+\begin{itemize}
+\item If $j\le1$ then $d\le3$.
+\item If $j\le2$, then $d\le3$ for $p\le12$ and $d\le4$ for $p\le13$.
+For $p\le12$ and $j\le4$ we also have $d\ne6$.
+\item For $p=11$ and $j=0$ we have $d\in\{0,1,3\}$, and every marked
+point is adjacent to all four points of $A$. For $p=11$ and $j=2$,
+we have $d=3$ and the induced graph is a two-edge path. For $p=11$
+and $j=3$, we have $d\le5$ and the edges form a star or triangle,
+possibly with additional isolated points.
+\end{itemize}
+
+Here is the complete range needed for \texttt{projection-graphs.cpp}.
+For $j\le3$ it suffices to check $d\le6$ by \eqref{fourteen:tree}.
+For $j=4$ we need only $d=6$. At most four unmarked points occur, so
+the order on the support is between five and ten. For orders five
+through nine, read all simple graphs up to isomorphism, impose the
+minimum degree bound and try every nonempty marking with at most
+four unmarked points. Record failures of the restrictions. Each failure
+of the first is eliminated by \texttt{reject}. For the other failures
+use \texttt{reject} or \eqref{fourteen:two}, with $l=2,3,4$ to exclude
+$p\le11,12,13$ respectively. It suffices to find the strongest applicable
+certificate. For order ten only a marking of size six inducing at most
+four edges matters, since $l=3$ already excludes all relevant values of
+$p$ there. Generate every six-point mask in increasing order until such
+a marking is found or the list is exhausted. Apply \eqref{fourteen:two}
+with $l=3$ or \texttt{reject} in the former case. The counts of input
+graphs and of graphs sent to further tests are as follows.
+\[
+\begin{array}{c|rrrrrr}
+ \text{order}&5&6&7&8&9&10\\ \hline
+ \text{graphs}&34&156&1\,044&12\,346&274\,668&12\,005\,168\\
+ \text{tested}&2&3&491&7\,430&180\,495&7\,010\,106
+\end{array}
+\]
+
+\hd{The surviving degree profiles}
+Suppose $|R|\le6$. No point meets all of $R$, since adding it to $A$
+would cover $T$. The program \texttt{projection-triples.js} generates
+the systems of one to six triples on nine points up to relabelling.
+Their counts are $1,3,12,60,348,2506$. For the canonical form minimize
+the sequence of binary incidence masks lexicographically over row and
+column permutations. After a prefix, columns equal on that prefix form
+blocks. Each candidate for the next row puts its ones at the positions
+of least weight in each block. Branch on every candidate attaining
+the smallest mask, splitting blocks according to its entries. To add
+a triple to a system only the least unused labels are needed for its
+new points, since unused points are interchangeable.
+
+For $p=11,12,13$ and $p\ge14$ (using the lower bound $14$), try all
+degrees $d_v$ from the number of neighbours of $v$ in $R$ to
+$\min(8,3+j_v)$. Impose the small-graph restrictions, the even sum
+and lower bound in \eqref{fourteen:degrees}, and the upper bounds for
+the $k$ largest degrees. Only $p=11$ survives. There are two points
+$u,w$, a core $C$ of three points, and four other points $Z$ of
+degree three in $D$. The six triples of $R$ each consist of one of
+$u,w$ and two points of $C$. The possible profiles up to permutations
+within roles are
+\[
+\begin{array}{c|c|c}
+ d_u,d_w & (d_i:i\in C) & e\\ \hline
+ 4,5 &5,5,5&18\\
+ 4,5 &7,7,7&21\\
+ 5,5 &4,5,5&18
+\end{array}
+\]
+
+\hd{Obtaining twelve triples}
+Delete the nine pairs of $R$ from $D$ to obtain $D_0$. An edge $f$
+admits a colour $a\in A$ if $fa\in T$. Every edge of $D_0$ meeting
+$Z$ admits all four colours by the restriction for $j=0$. The only
+other possible edge $uw$ admits at least one colour by definition.
+
+For $e=21$ the maximum degree of $D_0$ is three, since each core point
+loses four incidences and each of $u,w$ loses three. By Vizing's theorem~\cite{viz}
+its twelve edges have a proper four-colouring. Permute colours to give
+$uw$, if present, an admissible colour. The resulting twelve triples
+form a packing.
+
+For $e=18$ choose $i\in C$ of degree five in $D$ and write $C=\{i,j,k\}$.
+The edge $jk$ admits some colour. Indeed, the cover obtained using
+$S=\{i\}$ has size $6+18-5+4=23$. If $jk$ admits no colour it can also
+be omitted, since $ujk,wjk$ are covered by $uj,wj$. This would contradict
+$\tau(T)\ge23$.
+
+Take $uij,wik$ and $jk$ extended by an admissible colour. Colour the
+nine edges of $D_0$ properly without conflicting with $jk$. If $uw$
+is absent, $D_0$ together with $jk$ has maximum degree at most three,
+so Vizing's theorem and a colour permutation suffice. If $uw$ is
+present, give it any admissible colour. Each of the five points outside
+$Z$ in $W$ now has at most one edge left to $Z$ and at most one
+colour already used. Colour the internal edges of $Z$ properly with
+four colours. At $z\in Z$ with $h$ edges to the five points, $h+1$
+colours remain. Each such edge forbids at most one of them at the other
+end. Assign colours greedily at $z$. There is no conflict at those
+other ends because each has at most one edge left. This again produces
+a packing of size twelve, proving Lemma~\ref{fourteen:seven}.
+
+Consequently, for any ten points $Y$ the induced family $K=\F[Y]$
+has minimum degree at least seven. Apply Lemma~\ref{fourteen:seven}
+to the link of each point of $Y$, deleting the four points outside $Y$.
+In particular $|K|\ge18$.
+
+\section{The intersecting case on fourteen points}\label{fourteen:main}
+
+\begin{proposition}\label{fourteen:end}
+Suppose $\F$ is full, so every four-set with all four triples active
+belongs to $\F$. There is no row $A$ such that for every row $B$
+disjoint from $A$, the active triples on $V\del(A\cup B)$ are
+intersecting.
+\end{proposition}
+
+Suppose there is such an $A$. Put $Y=V\del A$, $K=\F[Y]$, and let $E$
+be the active triples within $Y$, including those extended only to
+points of $A$. The family $K$ is intersecting since two disjoint rows
+in it would avoid $A$. By fullness it consists exactly of the four-sets
+all of whose triples belong to $E$. No two points cover $K$ by
+Proposition~\ref{fourteen:noSix}, and each point of $Y$ occurs in at
+least seven rows of $K$ by Lemma~\ref{fourteen:seven}. For distinct
+$v,w\in Y$ some row of $K$ contains $v$ and avoids $w$, or $A\cup\{w\}$
+would meet every triple of $T_v$.
+
+\subsection{Local counts and forced colours}
+
+For $v\in Y$ and $e\in\binom Y2$ denote by $D_v,d_e$ their degrees
+in $E$ and by $j_e$ the degree of $e$ in $K$. An active pair $e$ has
+$d_e>0$ since its link graph $G_e$ has at least five points and only
+four can belong to $A$. Hence of two distinct pairs sharing a point
+at least one has positive $d_e$.
+
+For $t\in\binom Y3$, write $k_t$ for its degree in $K$ and $L_t$ for
+its number of extensions to $A$, truncated at three. Think of points
+of $A$ as colours. If $t\in E$, then $k_t+L_t\ge2$. If in addition
+some $e\subset t$ has $d_e\le2$, then $G_e$ has order at most six and
+minimum degree at least three. We have $k_t\le d_e-1\le1$, since each
+extension in $K$ gives another triple through $e$. Thus $L_t\ge2$,
+and $L_t\ge3$ if $k_t=0$.
+
+In the same situation $L_t\ge3$ also follows when some end $v$ of $e$
+has $p_v=11$. In fact $G_e$ must then be complete. Otherwise its
+missing pairs form a nonempty matching. On five points take the missing
+pair $xy$ and label the other points $z,u,w$ so the only other possible
+missing pair is $zu$. On six use $x,y,z,u,w,r$ with $xy$ missing and
+the other possible missing pairs $zu,wr$. Take respectively
+\[
+\begin{array}{c|c|c}
+ |V(G_e)| & M & N\\ \hline
+ 5 & \{xz,yw\} & \{yz,xu\}\\
+ 6 & \{xz,yw,ur\}&\{yz,xr,uw\}
+\end{array}
+\]
+in Section~\ref{fourteen:twice}. The first matching is maximal and
+$|M|+2$ points suffice after deleting it. After deleting both, $x,y,z$
+are independent, so $|N|$ points suffice. This contradicts
+\eqref{fourteen:two} with $l=2$. Completeness gives degree at least
+four, as required.
+
+Write $b_e$ for the number of colours extending some triple $t\supset e$
+in $Y$. Thus $b_e\ge L_t$ for each such $t$, and $b_e=0$ if $d_e=0$.
+Put
+\[
+ W_u=\max\{L_t:t\in\tbinom Y3,\ t\cap u=\varnothing,\
+                     Y\del(t\cup u)\in K\},\qquad
+ R_e=\max_{u\supset e} W_u
+\]
+for triples $u$ and pairs $e$ in $Y$, taking an empty maximum as zero.
+For $v\in Y$ let $H_v$ count pairs $f\subset A$ such that $fv$ is
+inactive. If $v\in u$ and $a\in A$ extends a triple $t$ in the first
+maximum, then $(A\del\{a\})\cup\{v\}$ is forbidden, since it avoids
+both $ta$ and $Y\del(t\cup u)$. When $H_v=0$, fullness gives all
+four such replacements in $A$. When $H_v=1$, deleting either end of
+the unique missing pair gives a replacement. Hence for $v\in u$,
+\begin{equation}\label{fourteen:fullpoint}
+ W_u\ge1\ \Longrightarrow\ H_v\ge1,\qquad
+ W_u\ge3\ \Longrightarrow\ H_v\ge2.
+\end{equation}
+
+If $R_e\ge r\ge1$, every edge of $G_e[A]$ must contain a fixed set
+of $r$ colours. Indeed, take one witnessing pair $u,t$ and $r$
+extensions of $t$ to $A$. An edge avoiding even one of them, together
+with $e$, gives a row disjoint from that extended triple and from
+$Y\del(t\cup u)$. Thus for $r=1,2,3$ the graph on $A$ has at most
+$m_r=3,1,0$ edges respectively. For $e=xy$, any pair of the $b_e$
+colours forming active triples with both $x$ and $y$ gives an edge
+of $G_e[A]$ by fullness. This proves
+\begin{equation}\label{fourteen:fullpair}
+ R_e\ge r\ \Longrightarrow\ H_x+H_y\ge\binom{b_e}{2}-m_r .
+\end{equation}
+
+\subsection{The profile of a pair}
+
+Apply the graph bounds of Section~\ref{fourteen:projection} to the
+link of either end of $e$, marking the $d_e$ vertices of $G_e$ in
+$Y$. They induce exactly $j_e$ edges. Thus $j_e\ge d_e-3$. If
+$d_e=6$ and $j_e\le4$ then $p_v\ge13$ at both ends.
+
+For $1\le d_e\le5$ we use a table generated by
+\texttt{fourteen-profile.cpp} and checked against the data in
+\texttt{fourteen.py}. It gives a lower bound on $j_e$ conditioned on
+$d_e=d$, $b_e=b$, $R_e\ge r$ and $p_v\le i$ at an end of $e$.
+The index $i=14$ denotes the unrestricted case. Each of the sixteen
+lines begins with $i\in\{11,12,13,14\}$ and $r\in\{0,1,2,3\}$.
+The next five blocks correspond to $d=1,\ldots,5$, each with entries
+for $b=0,\ldots,4$. A value of $40$ means impossibility.
+
+Generate graphs up to isomorphism of orders five through nine, subject
+to the minimum degree bound and \texttt{reject}. Of $288\,248$ graphs,
+$87\,774$ remain. Try \eqref{fourteen:two} with $l=2,3,4$ in that order,
+stopping at the first failure. Each success gives $p_v\ge10+l$ at
+both ends. Mark all possible sets of $d$ vertices leaving at most
+four unmarked. Count in $b$ the unmarked vertices adjacent to a marked
+one. Allow $r$ up to the number of common ends of the edges among the
+unmarked vertices, or up to three if there are no such edges. For
+each admissible entry minimize the number of induced edges on the
+marked vertices. Every actual pair link of the stipulated kind occurs
+in this enumeration with its true marking, so these lower bounds apply
+even when some of the other local graphs cannot occur simultaneously.
+
+\subsection{Covers from cuts and private triples}
+
+A cover of $T_v$ uses the $6-H_v$ pairs in $A$ active with $v$ and
+the $D_v$ pairs $xy$ with $vxy\in E$. We may drop the star at $x$
+in the latter graph and take the $b_{vx}$ pairs joining $x$ to its
+relevant colours. We may instead drop a cut separating $x,y$ from the
+other points in $Y\del\{v\}$ and take at most eight pairs joining
+$x,y$ to colours. Triples internal to $Y$ retain a pair on one side
+of the cut. In the second option at most two incidences are lost to
+the edge $xy$. Put $z_v=\min(3,p_v-11)$ and let $G_v$ denote the
+maximum of zero and the following quantities for distinct $v,x,y$, namely
+\[
+    d_{vx}-b_{vx},\qquad
+    d_{vx}+d_{vy}-10\quad(d_{vx},d_{vy}\ge7).
+\]
+Since every cover costs at least $2p_v+1$, we obtain
+\begin{equation}\label{fourteen:cut}
+           D_v\ge2p_v-5+H_v+G_v\ge17+2z_v+H_v+G_v .
+\end{equation}
+
+In the cases denoted by M below we use a further constraint. For a
+star at $x$, take all four pairs joining $x$ to colours if $d_{vx}>4$
+and otherwise keep the original cover. Also consider the original cover
+on its own. If
+\begin{equation}\label{fourteen:tight}
+          D_v\le17+2z_v+H_v+(d_{vx}-4)_+
+\end{equation}
+(with the last term omitted for the original cover), this cover has
+size exactly $2p_v+1$. Every pair in it has a private triple, one
+containing no other pair of the cover.
+
+For $p_v\le12$ each pair needs at least two private triples. Indeed
+any given triple extends to a packing of two, since it meets in a
+pair at most three members of a maximum packing. The two extend to
+a maximum packing. Otherwise deleting them and their contacts leaves
+packing number at most $p_v-3\le9$, giving a cover of $T_v$ of size
+at most $6+2(p_v-3)$ by \cite[Theorem~1]{nine}. Thus a unique private
+triple could be included in a maximum packing $P$, leaving a cover
+of $T_v\del P$ of size $2p_v$, impossible.
+
+For $t\in E$ containing $v$ and avoiding $x$, the pair $t\del\{v\}$
+is in the cover. Its private triples can come only from extensions of
+$t$ into $A$ or from $tx\in K$. Every other extension in $Y$ supplies
+another covered pair. Consequently \eqref{fourteen:tight} requires
+\[
+ L_t+\mathbf{1}_{tx\in K}\ge
+ \begin{cases}2& p_v\le12,\\1&p_v\ge13.\end{cases}
+\]
+For the original cover alone omit the indicator and the restriction
+on $x$.
+
+\subsection{Exhaustion on ten points}
+
+Label $Y$ by $0,\ldots,9$, writing $012$ for $\{0,1,2\}$ and similarly
+for other sets. Let $s$ be the maximum $k_t$ over triples $t$ meeting
+all rows of $K$, or zero if none exist. Any row of $K$ disjoint from
+$t$ contains all its extensions in $K$, since $K$ is intersecting.
+Thus $k_t\le4$ unless $t$ is a transversal.
+
+\hd{H cases, $s\ge3$}
+Choose a transversal $Q=012$ attaining $s$ and put $Z=Y\del Q$.
+There are no rows in $Z$. Lemma~\ref{order:seven} gives two disjoint
+members of $E$ in $Z$. Call them $345,678$. The row $0129$ is
+forbidden since its complement in $Y$ contains these two disjoint
+active triples. Hence $s\le6$. Normalize the extensions of $Q$ to
+the first $h$ points of $345$ and the first $s-h$ points of $678$,
+with $0\le h\le s-h\le3$ after interchanging the triples if necessary.
+The possibilities $(s,h)$ give H63, H52, H42, H41, H31 and H30.
+When $s=3$, every triple of degree at least four in $K$ must admit
+a disjoint row and none has degree five or more. For $s\ge4$ no
+triple has degree greater than $s$.
+
+For $v\in Z$ there are at least $2p_v-20\ge2+2z_v$ triples of
+$E$ through $v$ within $Z$. Indeed, the pairs left by removing $v$
+from those triples, together with the twenty-one pairs in $A\cup Q$,
+cover $T_v$.
+
+\hd{M cases, $s\le2$}
+Every triple of degree at least three in $K$ has a row of $K$ disjoint
+from it. Write $m=\max_t k_t$. The following cases, which may overlap,
+cover all possibilities.
+
+\begin{itemize}
+\item M40. If $m=4$, take $012$ attaining four, and $3456$ a disjoint
+row. Its four points are precisely the extensions.
+\item M31, M32, M33. If $m=3$, choose $012$ among triples with three
+extensions to maximize the number $h$ of rows disjoint from it. Its
+extensions, called $345$, occur together in all these rows. Thus
+$1\le h\le3$. Normalize the rows to $345$ extended by the first
+$h$ points of $6789$. For any triple with three extensions, forbid
+$h+1$ rows disjoint from it sharing a triple.
+\item M22, M23, M21. Suppose $m=2$ and some triple with two extensions
+admits a disjoint row. If two rows avoid such a triple, call the
+triple $012$, its extensions $3,4$ and one of the rows $3456$.
+The second row also contains $34$, so up to relabelling it is $3457$
+or $3478$ (M22 or M23). Otherwise take $0123,0124,3456$ and forbid
+any two distinct rows avoiding any triple of degree two (M21).
+It suffices to do so for rows sharing at least two points, since
+both must contain the two extensions.
+\item M24, M25. Suppose $m=2$ and every triple with two extensions
+covers $K$. Choose $012$ of degree two and normalize $345,678$ in $E$
+as in the H cases. The two extensions are $6,7$ or $3,6$, up to
+symmetry. Again $9$ is excluded.
+\item M10. If $m=1$, take $0123$ and $0456$ in $K$. The rows of $K$
+through $e$, with $e$ removed, form a matching. Thus $2j_e\le d_e$
+and $j_e\ge d_e-3$ imply $d_e\le6$ and $j_e\le3$. For $d_e\ge4$
+we have $j_e\ge2$. For $d_e=6$ we need $p_v\ge13$ at both ends,
+and for $d_e=5$ we need $p_v\ge14$, by the small-graph restrictions
+of Section~\ref{fourteen:projection}.
+\end{itemize}
+
+To justify the two initial rows in M10, suppose all distinct rows in
+$K$ meet in at least two points. If they always meet in at least three,
+any pair in one row covers $K$. Otherwise write two rows as $P\cup Q$
+and $P\cup R$ for disjoint pairs $P,Q,R$. A row avoiding $P$ exists
+and must be $Q\cup R$. A row through a point outside these six now
+requires one point of each pair. Fix a row through a second exterior
+point. Each row through the first must agree in at least two of the
+three choices with that row. There are only four possibilities,
+contrary to minimum degree seven.
+
+\hd{Translation to clauses}
+The variables for $E,K$ enforce the four-face test, intersection of
+$K$, the absence of disjoint triples of $E$ outside each row in $K$,
+and the five-point condition, together with the degree and transversal
+conditions above. The function \texttt{thresh} in \texttt{fourteen.py}
+forms a vector of thresholds for a sum by splitting it in two.
+Lower bounds $i,j$ imply the lower bound $i+j$ on the total. Upper
+bounds $i,j$ exclude the threshold $i+j+1$. Only the needed prefix
+is retained, and \texttt{ge} returns its entry at position $i-1$ for
+threshold $i$, with true or false at the corresponding extremes.
+The function \texttt{threshold} introduces monotone vectors for
+auxiliary quantities, in particular $\texttt{P}=z_v$. Repeating
+each threshold of $\texttt{P}$ twice in the sum \texttt{hp} gives
+$H_v+2z_v$. The auxiliary vectors may be assigned the actual values
+defined above. The implications need only preserve that assignment
+for the applicable case.
+
+\subsection{Certificate replay}\label{fourteen:replay}
+
+The six formulas of Section~\ref{fourteen:six} and all sixteen formulas
+here have refutations. The two checkers \texttt{six-rup.cpp} and
+\texttt{fourteen-rup.cpp} are independent of the solver. They read the
+initial clauses and a text LRAT proof restricted to positive hints.
+For each added clause, negate its literals and use the previously
+proved clauses named by the hints, in order. Each step before conflict
+must yield a unit propagation or a conflict. The conflict proves the
+new clause. Deletions can be ignored since earlier consequences remain
+valid. Both checkers require a derivation of the empty clause.
+
+The file \texttt{checks/fourteen.md} gives commands and counts for
+each instance. Both implementations replayed all twenty-two refutations.
+Since every putative family produces a satisfying assignment in at least
+one of the applicable cases, this proves Proposition~\ref{fourteen:end}.
+\section{Conclusion of the proof}
+By~\eqref{pre:link} and Theorem~\ref{eleven:main} each point in
+the minimal family has at least twelve neighbours. Theorem~\ref{cross:main}
+applied to the links at three independent points forbids such a
+triple of points in the graph of active pairs. Theorem~\ref{independent:main}
+then forces an active triple on every five points, so
+Proposition~\ref{order:main} bounds the order by fourteen.
+The bound in~\cite{shadow} leaves only fourteen. Choose the row
+$A$ from Corollary~\ref{strong:row}. Proposition~\ref{sectors:main}
+gives the intersection property for every $B$ disjoint from $A$,
+contradicting Proposition~\ref{fourteen:end}. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+\section{Joining families along a tree}\label{join}
+The bound on vertex-disjoint rows can also be imposed on smaller
+pieces of one component.
+
+\begin{corollary}\label{join:main}
+Partition the rows of a full family into bags indexed by the nodes
+of a tree. For each edge, at most three distinct triples may occur
+as faces on both sides of the cut obtained by removing the edge.
+If each bag contains no three vertex-disjoint rows, the conclusions
+of Theorem~\ref{main} and Corollary~\ref{decomp} hold.
+\end{corollary}
+\begin{proof}
+Choose a smallest full subfamily $\mathcal G$ violating the covering
+inequality. By Theorem~\ref{main} it meets at least two bags. Cut
+between them, writing $U,V$ for the two nonempty parts of $\mathcal G$
+and $S$ for the triples shared across this cut. Both parts are full.
+Indeed any row generated by the triples of $U$ is in $\mathcal G$,
+and a row of $V$ so generated would have all four faces in $S$.
+The same reasoning applies to $V$.
+
+Delete the rows having a face in $S$, leaving $U_0,V_0$. The residue
+is full and has packing number $\nu(U_0)+\nu(V_0)$. This equals
+$\nu(\mathcal G)$, since otherwise paying for $S$ and using minimality
+on the residue gives a cover of size at most
+$3+3(\nu(\mathcal G)-1)$. But every packing in $U$ is compatible with
+every packing in $V_0$. Thus
+\[
+  \nu(U)+\nu(V_0)\le\nu(\mathcal G)=\nu(U_0)+\nu(V_0).
+\]
+It follows that $\nu(U)=\nu(U_0)$ and likewise $\nu(V)=\nu(V_0)$.
+Minimum covers of $U$ and $V$ together now cost at most
+$3\nu(\mathcal G)$ by minimality, a contradiction. The decomposition
+follows as before.
+\end{proof}
+
+For example, take all triples within the successive intervals
+$[6i+1,6i+9]$ of integers for $0\le i<m$. Every tetrahedron lies
+in one interval, since its two extreme points occur together in a
+triple. Consecutive bags share one face across the cut. The rows
+form one component and the first four points of each interval give
+$m$ vertex-disjoint tetrahedra.
+
+\section*{Authorship and verification}
+Javi Lopez used OpenAI Codex extensively in the research, development
+and review of the proofs, programming and preparation of the article.
+The graph computations use \texttt{geng} from nauty~\cite{nauty}.
+The refutations use CaDiCaL~\cite{cadical}, with the separate checks
+of Section~\ref{fourteen:replay}. The file \texttt{formal/Steps.lean} proves the two-stage packing
+implication in the abstract incidence setting and the necessity
+of two private triples per paid pair for a tight cover when
+$p\in\{11,12\}$. The small packing bound and the stated hypotheses
+on the cover and maximum packings are inputs. It uses the incidence
+definitions and the proof of the two-stage lemma from~\cite{five}.
+The graph reductions, enumerations and main theorem rely on the
+written proof and the verification programs. The earlier finite inputs are cited at the
+steps where they are used.
+
+\begin{thebibliography}{9}
+\bibitem{az}
+R. Aharoni and S. Zerbib,
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture},
+\emph{Journal of Graph Theory} \textbf{94} (2020), 445--462.
+
+\bibitem{nine}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets},
+Theorem 1 (2026).
+\href{https://github.com/Javilop/erdos-719-link-covers/tree/6929656f4423321bcf5b69bb7e81b2a28060f6a1}{Code and verification material}.
+
+\bibitem{ten}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-twenty-one/blob/d1c9acaa57a057d07856ca05bff1587b2617641f/paper.pdf}{Ten triples after deletion and twenty-one four-sets},
+Theorem 1 (2026).
+\href{https://github.com/Javilop/erdos-719-twenty-one/tree/d1c9acaa57a057d07856ca05bff1587b2617641f}{Code and verification material}.
+
+\bibitem{five}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-five-points/blob/09bb601b8e7363afd62d5fd93546706fcd8ee24c/paper.pdf}{Point transversals and covers of tetrahedra},
+Theorem~1 and Corollary~2 (2026).
+\href{https://github.com/Javilop/erdos-719-five-points/tree/09bb601b8e7363afd62d5fd93546706fcd8ee24c}{Proofs and checks}.
+
+\bibitem{shadow}
+J. Lopez, \href{https://github.com/Javilop/erdos-719-shadow-defects/blob/ed04e9db8481d575e013522ea854dcaa6602c6a1/paper.pdf}{Packing and covering near a triple shadow}
+(2026).
+\href{https://github.com/Javilop/erdos-719-shadow-defects/tree/ed04e9db8481d575e013522ea854dcaa6602c6a1}{Code and verification material}.
+
+\bibitem{nauty}
+B. D. McKay and A. Piperno,
+\href{https://pallini.di.uniroma1.it/}{nauty and Traces}, version 2.9.3,
+graph generator \texttt{geng}.
+
+\bibitem{cadical}
+A. Biere and contributors,
+\href{https://github.com/arminbiere/cadical}{CaDiCaL}, version 2.1.2.
+
+\bibitem{viz}
+V. G. Vizing, On an estimate of the chromatic class of a $p$-graph,
+\emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+\end{thebibliography}
+\end{document}

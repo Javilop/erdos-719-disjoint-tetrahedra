@@ -1,0 +1,54 @@
+name: Covering tetrahedra without three vertex-disjoint members
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  finite:
+    name: Finite checks (${{ matrix.run }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [graphs, six, H, M]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash ci/tools.sh graphs
+        if: matrix.run == 'graphs'
+      - run: bash ci/tools.sh sat
+        if: matrix.run != 'graphs'
+      - run: |
+          set -euo pipefail
+          node --version
+          g++ --version
+          python3 --version
+          python3 -B verify.py "${{ matrix.run }}" | tee results.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: finite-${{ matrix.run }}
+          path: results.log
+          if-no-files-found: error
+  formal:
+    name: Lean structural lemmas and kernel replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash ci/install-lean.sh
+      - run: |
+          set -euo pipefail
+          bash ci/formal.sh | tee formal.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: steps-structural-lemmas
+          path: formal.log
+          if-no-files-found: error

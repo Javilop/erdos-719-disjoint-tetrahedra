@@ -1,0 +1,6 @@
+'Tetrahedra.twoSuccessive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.matchingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.privateOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.pairPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.paySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.twoPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]

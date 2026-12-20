@@ -1,0 +1,13 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Tetrahedra.twoSuccessive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.matchingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.privateOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.pairPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.paySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.twoPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Steps with --fresh
+Rejected altered statement p ≤ j+10 → ∀ u
+Rejected altered statement 11+l ≤ p :=
+Rejected altered statement Costs hit (Closed hit A f 2) 5 :=
+Rejected altered statement (hi : p ≤ 13)
+Rejected altered statement x = y ∧ Own hit A
