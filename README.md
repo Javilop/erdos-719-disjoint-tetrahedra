@@ -35,7 +35,7 @@ python3 -B verify.py sat
 
 With Lean **4.33.1** and `leanchecker` on your path, run `bash ci/formal.sh`. This compiles [Steps.lean](formal/Steps.lean) in a temporary directory, compares six axiom reports, replays the module in a fresh kernel and checks five altered statements. [Local log](logs/lean.txt).
 
-Lean verifies the two successive packing argument and the two private triples required per paid pair in the stated tight-cover setting. It works in an abstract incidence system with explicit hypotheses, including the small packing bound. The first argument reuses the [earlier formalization](https://github.com/Javilop/erdos-719-five-points/blob/09bb601b8e7363afd62d5fd93546706fcd8ee24c/formal/Two.lean). **The formalization is partial.** The graph reductions, the translation to clauses, the enumerations and the main theorem require the paper and the separate verification programs.
+Lean verifies the two successive packing argument and the two private triples required per paid pair in the stated tight-cover setting. It works in an abstract incidence system with explicit hypotheses, including the small packing bound. The first argument reuses the [earlier formalization](https://github.com/Javilop/erdos-719-five-points/blob/09bb601b8e7363afd62d5fd93546706fcd8ee24c/formal/Two.lean). **The formalization is partial.** The [Lean 4.36 link proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) derives irreducibility and strict expansion in pair links from the precise minimal-counterexample hypotheses of Section 2. Subsequent graph arguments, the translation to clauses, the enumerations and the main theorem use the paper and the separate programs.
 
 ## Authorship and licenses
 
