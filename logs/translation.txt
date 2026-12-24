@@ -1,0 +1,82 @@
+List tests 48735 ordered pairs allowing at least two edges 365
+H and M orbit counts checked after the choices in Section 11.
+1 3756 15964 clauses assigned, 4 changes rejected
+2 3756 15970 clauses assigned, 4 changes rejected
+3 3756 15976 clauses assigned, 4 changes rejected
+4 3756 15991 clauses assigned, 4 changes rejected
+5 3756 15959 clauses assigned, 4 changes rejected
+6 3868 16801 clauses assigned, 4 changes rejected
+H63 15374 155901 clauses assigned, 6 changes rejected
+H52 15254 155421 clauses assigned, 6 changes rejected
+H42 15134 154701 clauses assigned, 6 changes rejected
+H41 15134 154701 clauses assigned, 6 changes rejected
+H31 15134 154821 clauses assigned, 6 changes rejected
+H30 15134 154821 clauses assigned, 6 changes rejected
+M40 15296 169573 clauses assigned, 6 changes rejected
+M33 15296 169576 clauses assigned, 6 changes rejected
+M32 15296 186376 clauses assigned, 6 changes rejected
+M31 15296 194776 clauses assigned, 6 changes rejected
+M25 15296 173812 clauses assigned, 6 changes rejected
+M24 15296 173812 clauses assigned, 6 changes rejected
+M23 15296 169572 clauses assigned, 6 changes rejected
+M22 15296 169572 clauses assigned, 6 changes rejected
+M21 15296 232571 clauses assigned, 6 changes rejected
+M10 15296 170110 clauses assigned, 6 changes rejected
+H: cover with Q                            168
+M10: induced graph                          90
+M10: matching                              225
+M10: packing                               180
+M: one private triple                    28800
+M: tight cover                           59800
+M: two private triples                   57600
+five points                               4368
+integer thresholds                      175500
+six: absent matching                       228
+six: at mark                              1176
+six: bipartition                           283
+six: equal disjoint lists                  560
+six: incidence bound                       168
+six: list sizes                           1008
+six: marked packing                       1344
+six: point cover                            48
+six: short packing                         672
+six: size two pivot                          1
+six: sorted degrees                        333
+six: split                                6720
+six: strict Hall                           168
+six: triangle                             6720
+sum lower                               678562
+sum upper                               649400
+ten: all doubles cover                    8400
+ten: colours                             17280
+ten: complement                          33600
+ten: complete pair graph                 11520
+ten: cut cover                           49280
+ten: cut gain                            23040
+ten: degree six                           1440
+ten: deletion of four                      160
+ten: distinguished rows                     33
+ten: distinguished triples                  16
+ten: exact star                             65
+ten: extensions                           3840
+ten: full pair                           14400
+ten: full point                          11520
+ten: fullness                            16800
+ten: inactive matching                    5760
+ten: intersecting                        25200
+ten: maximum avoiding count              42000
+ten: multiplicity                         1920
+ten: no pair transversal                   720
+ten: nonempty                             5760
+ten: pair maximum                        17280
+ten: pair profiles                      545760
+ten: point transversal                    1440
+ten: small pair graph                    11520
+ten: star gain                           43200
+ten: transversal Q                         280
+ten: transversal maximum                  1440
+ten: tree                                 4365
+ten: triple maximum                     201600
+ten: unique avoiding row                 63000
+true constant                               16
+Checked 22 formulas, 2836777 clauses and 120 negative controls.

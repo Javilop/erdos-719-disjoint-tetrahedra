@@ -1,0 +1,37 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Tetrahedra.twoSuccessive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.matchingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.privateOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.pairPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.paySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.twoPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Steps with --fresh
+'Tetrahedra.noDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.componentFull' does not depend on any axioms
+'Tetrahedra.paidFull' does not depend on any axioms
+'Tetrahedra.noCheapReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.savesOne' depends on axioms: [propext, Quot.sound]
+'Tetrahedra.treeLedger' depends on axioms: [propext, Quot.sound]
+'Tetrahedra.treeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.missingDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.tightCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.privateThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.hCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.mTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.sumCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.splitLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Reductions with --fresh
+Rejected altered statement p ≤ j+10 → ∀ u
+Rejected altered statement 11+l ≤ p :=
+Rejected altered statement Costs hit (Closed hit A f 2) 5 :=
+Rejected altered statement (hi : p ≤ 13)
+Rejected altered statement x = y ∧ Own hit A
+Rejected altered reduction (3*m+1) := by
+Rejected altered reduction ts.length ≤ k-2
+Rejected altered reduction (n ≤ 14 → absent = 0)
+Rejected altered reduction cost = 2*p+2 ∧ z
+Rejected altered reduction p ≤ 13 → extra = 0 → 2 ≤ L
+Rejected altered reduction (s,h) = (4,0)
+Rejected altered reduction d = 5 → j = 2 ∧ 15 ≤ p
+Rejected altered reduction z = min cap (x+y+1)
+Rejected altered reduction loss < x+y ↔

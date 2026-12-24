@@ -1,0 +1,14 @@
+'Tetrahedra.noDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.componentFull' does not depend on any axioms
+'Tetrahedra.paidFull' does not depend on any axioms
+'Tetrahedra.noCheapReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.savesOne' depends on axioms: [propext, Quot.sound]
+'Tetrahedra.treeLedger' depends on axioms: [propext, Quot.sound]
+'Tetrahedra.treeCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.missingDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.tightCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.privateThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.hCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.mTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.sumCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tetrahedra.splitLoss' depends on axioms: [propext, Classical.choice, Quot.sound]

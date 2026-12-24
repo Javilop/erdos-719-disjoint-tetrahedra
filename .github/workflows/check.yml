@@ -43,6 +43,11 @@ jobs:
         with:
           persist-credentials: false
       - run: sha256sum --check SHA256SUMS
+      - name: Audit the mathematical assignment of every original clause
+        run: |
+          set -euo pipefail
+          python3 -B checks/translation.py | tee translation.log
+          diff -u logs/translation.txt translation.log
       - run: bash ci/install-lean.sh
       - run: |
           set -euo pipefail
@@ -50,5 +55,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: steps-structural-lemmas
-          path: formal.log
+          path: |
+            formal.log
+            translation.log
           if-no-files-found: error

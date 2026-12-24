@@ -16,6 +16,8 @@ Section 1.1 compares this with [point transversals](https://github.com/Javilop/e
 
 ## How to check the proof
 
+The [December 24 guide](CHECKING.md) follows the written reductions and states the hypotheses of the four external inputs. Its [clause audit](checks/translation.py) assigns each of the 2,836,777 original SAT clauses to a consequence of the stated conditions. Run `python3 -B checks/translation.py` without a solver. The [transcript](logs/translation.txt) gives the totals by rule and branch. This checks translation conditional on the written combinatorial arguments.
+
 The argument uses written mathematics and finite computations. Sections 2–8 reduce the size of a minimal obstruction. Sections 9–12 exclude the remaining order, fourteen. The paper cites the precise earlier results it uses, with links to their proofs and checks.
 
 Run from the root of this repository with Python 3.10 or later, Node.js 18 or later, a C++17 compiler (GCC or Clang), nauty 2.9.3 (`geng`) and CaDiCaL 2.1.2 (`cadical`). Keep assertions enabled. The Python and JavaScript checks need no third-party packages. Set `CXX`, `GENG` and `CADICAL` to executable paths if necessary. [The build script](ci/tools.sh) pins the two source archives and their SHA-256 digests.
@@ -33,9 +35,9 @@ python3 -B verify.py sat
 
 ### Lean 4
 
-With Lean **4.33.1** and `leanchecker` on your path, run `bash ci/formal.sh`. This compiles [Steps.lean](formal/Steps.lean) in a temporary directory, compares six axiom reports, replays the module in a fresh kernel and checks five altered statements. [Local log](logs/lean.txt).
+With Lean **4.33.1** and `leanchecker` on your path, run `bash ci/formal.sh`. This compiles [Steps.lean](formal/Steps.lean) and [Reductions.lean](formal/Reductions.lean) in a temporary directory, compares twenty axiom reports, replays both modules in a fresh kernel and checks fourteen altered statements. [Local log](logs/reductions.txt). The additional lemmas cover fullness, the minimality reduction, tree accounting, counter thresholds and selected implications from Sections 9 and 11.
 
-Lean verifies the two successive packing argument and the two private triples required per paid pair in the stated tight-cover setting. It works in an abstract incidence system with explicit hypotheses, including the small packing bound. The first argument reuses the [earlier formalization](https://github.com/Javilop/erdos-719-five-points/blob/09bb601b8e7363afd62d5fd93546706fcd8ee24c/formal/Two.lean). **The formalization is partial.** The [Lean 4.36 link proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) derives irreducibility and strict expansion in pair links from the precise minimal-counterexample hypotheses of Section 2. Subsequent graph arguments, the translation to clauses, the enumerations and the main theorem use the paper and the separate programs.
+Lean verifies the two successive packing argument and the two private triples required per paid pair in the stated tight-cover setting. It works in an abstract incidence system with explicit hypotheses, including the small packing bound. The first argument reuses the [earlier formalization](https://github.com/Javilop/erdos-719-five-points/blob/09bb601b8e7363afd62d5fd93546706fcd8ee24c/formal/Two.lean). **The formalization is partial.** The [Lean 4.36 link proof](https://github.com/Javilop/erdos-719-five-points/tree/1feddd4c59fa54e1ac4c2e87a89a337fee2135f3/formal-links) derives irreducibility and strict expansion in pair links from the precise minimal-counterexample hypotheses of Section 2. The graph arguments, enumerations and overall deduction use the paper and the separate programs. The guide spells out what each new check assumes.
 
 ## Authorship and licenses
 
