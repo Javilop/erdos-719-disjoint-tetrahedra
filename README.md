@@ -18,6 +18,8 @@ Section 1.1 compares this with [point transversals](https://github.com/Javilop/e
 
 The [December 24 guide](CHECKING.md) follows the written reductions and states the hypotheses of the four external inputs. Its [clause audit](checks/translation.py) assigns each of the 2,836,777 original SAT clauses to a consequence of the stated conditions. Run `python3 -B checks/translation.py` without a solver. The [transcript](logs/translation.txt) gives the totals by rule and branch. This checks translation conditional on the written combinatorial arguments.
 
+A separate [verification guide](VERIFICATION-GUIDE-fzpt5t.md) explains why a counterexample would satisfy one of the 22 refuted formulas. Its companion [fz-profile.cpp](fz-profile.cpp) recomputes the 400 pair-profile entries in `checks/fourteen.py` by a different method; the guide gives the command.
+
 The argument uses written mathematics and finite computations. Sections 2–8 reduce the size of a minimal obstruction. Sections 9–12 exclude the remaining order, fourteen. The paper cites the precise earlier results it uses, with links to their proofs and checks.
 
 Run from the root of this repository with Python 3.10 or later, Node.js 18 or later, a C++17 compiler (GCC or Clang), nauty 2.9.3 (`geng`) and CaDiCaL 2.1.2 (`cadical`). Keep assertions enabled. The Python and JavaScript checks need no third-party packages. Set `CXX`, `GENG` and `CADICAL` to executable paths if necessary. [The build script](ci/tools.sh) pins the two source archives and their SHA-256 digests.
