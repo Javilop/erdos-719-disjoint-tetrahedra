@@ -7,8 +7,8 @@ $$
 $$
 Here we delete only the packed triples. We prove the statement separately from the four-set argument. The substantial computation within this argument is a graph lemma on ten vertices. The only earlier inputs are these two bounds, needed just on subsystems of the same eleven points.
 
-* **N9** ([Lopez, Theorem 1](https://github.com/Javilop/erdos-719-link-covers/blob/15abfac3ed5bbeb6ff795d2143eb126435fd45c9/nine.tex#L61-L71)). For $q=\nu(R)\le9$, one has $\tau(R)\le2q$.
-* **D10** ([Lopez, Theorem 1](https://github.com/Javilop/erdos-719-twenty-one/blob/7f4d3796490836b8f25d132d1f7ee476b7de6757/paper.tex#L59-L66)). For $q=\nu(R)\le10$ some maximum packing $Q$ satisfies $\tau(R\setminus Q)\le2q$. We only need the case $q=10$.
+* **N9** ([Lopez, Theorem 1](https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.tex#L61-L71)). For $q=\nu(R)\le9$, one has $\tau(R)\le2q$.
+* **D10** ([Lopez, Theorem 1](https://github.com/Javilop/erdos-719-twenty-one/blob/d1c9acaa57a057d07856ca05bff1587b2617641f/paper.tex#L59-L66)). For $q=\nu(R)\le10$ some maximum packing $Q$ satisfies $\tau(R\setminus Q)\le2q$. We only need the case $q=10$.
 
 ## 1. What failure implies
 

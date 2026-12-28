@@ -16,6 +16,8 @@ Section 1.1 compares this with [point transversals](https://github.com/Javilop/e
 
 ## How to check the proof
 
+[Two matchings from one integral flow](FIVE-LISTS.md) proves the five-list bound in Section 9 without enumeration. The other two local bounds are separate.
+
 The [December 24 guide](CHECKING.md) follows the written reductions and states the hypotheses of the four external inputs. Its [clause audit](checks/translation.py) assigns each of the 2,836,777 original SAT clauses to a consequence of the stated conditions. Run `python3 -B checks/translation.py` without a solver. The [transcript](logs/translation.txt) gives the totals by rule and branch. This checks translation conditional on the written combinatorial arguments.
 
 A separate [verification guide](VERIFICATION-GUIDE-fzpt5t.md) explains why a counterexample would satisfy one of the 22 refuted formulas. Its companion [fz-profile.cpp](fz-profile.cpp) recomputes the 400 pair-profile entries in `checks/fourteen.py` by a different method; the guide gives the command. A [premise map for Sections 3–12](PREMISE-MAP-fzpt5t.md) gives, for each numbered statement, where it is stated, the exact premises it uses and where its conclusion is used next, and marks the external inputs (55t8hy, 6tb3g3, xhqdnr, u3qaa6).
