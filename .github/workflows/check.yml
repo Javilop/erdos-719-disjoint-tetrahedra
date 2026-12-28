@@ -29,6 +29,13 @@ jobs:
           g++ --version
           python3 --version
           python3 -B verify.py "${{ matrix.run }}" | tee results.log
+      - name: Check the Section 10 restrictions directly on marked graphs
+        if: matrix.run == 'graphs'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -DAUDIT checks/projection-direct.cpp -o "$RUNNER_TEMP/projection-direct"
+          "$RUNNER_TEMP/projection-direct"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: finite-${{ matrix.run }}

@@ -16,7 +16,16 @@ Section 1.1 compares this with [point transversals](https://github.com/Javilop/e
 
 ## How to check the proof
 
-[Two matchings from one integral flow](FIVE-LISTS.md) proves the five-list bound in Section 9 without enumeration. The other two local bounds are separate.
+### Alternative proofs for Sections 9 and 10
+
+The [reproduction guide](SECTIONS-9-10.md) gives the reading order, commands and expected results. These supplements leave the paper, its verifier and all 22 original refutations in place.
+
+- **Section 9, Proposition 21.** The [local bounds](SIX-LOCAL.md) and [eight-point argument](SIX-GLOBAL.md) prove that a point transversal needs at least seven points. This proof avoids the local searches and the six SAT cases. For degrees two and three it uses a two-point cover of the colour graph, available at every marked pair. [Two matchings from one integral flow](FIVE-LISTS.md) gives a separate proof of the five-list bound.
+- **Section 10, Lemma 22.** The [degree argument](PROJECTION-PROFILES.md) derives the three surviving profiles by hand. The small induced graph restrictions still need a finite check. A [standalone C++17 program](checks/projection-direct.cpp) checks them directly on marked graphs. The original paper supplies the final packing of twelve triples.
+
+The graphs job also runs the new program with witness checks and a five-minute step limit. The sixteen cases of Section 11 and their separate pair-profile table are unchanged.
+
+### Original article and checks
 
 The [December 24 guide](CHECKING.md) follows the written reductions and states the hypotheses of the four external inputs. Its [clause audit](checks/translation.py) assigns each of the 2,836,777 original SAT clauses to a consequence of the stated conditions. Run `python3 -B checks/translation.py` without a solver. The [transcript](logs/translation.txt) gives the totals by rule and branch. This checks translation conditional on the written combinatorial arguments.
 
