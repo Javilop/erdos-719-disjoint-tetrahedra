@@ -69,7 +69,7 @@ Otherwise all four colours occur. Failure now requires multiplicities $3,1,1,1$ 
 $$
  (x_1a,x_2c,x_3c_3),\qquad (x_1c_1,x_2c_2,x_3c).
 $$
-Since $b'$ sees at least two members of $L$, it sees one of $c_1,c_2,c_3$. Extend the first matching by an edge from $b'$ to $c_1$ or $c_2$, interchanging indices $2,3$ beforehand if necessary. Since $c_3$ has just one row incidence and minimum degree is two, it also sees a cover colour. Use that edge to extend the second matching. These extensions are edge-disjoint. All incidences from $U$ to $L$ have been used, giving the same covers.
+Since $b'$ sees at least two members of $L$, it sees one of $c_1,c_2,c_3$. Extend the first matching by an edge from $b'$ to $c_1$ or $c_2$, interchanging indices $2,3$ beforehand if necessary. Since $c_3$ has just one row incidence and minimum degree is two, it also sees a cover colour. Use that edge to extend the second matching. These extensions are edge-disjoint. The only unused incidence from $U$ to $L$ is $x_1c$. Thus $c_1,c_2,c_3$ are clean. Omitting any two of them gives the required cover.
 
 ## The triangle assertion
 
